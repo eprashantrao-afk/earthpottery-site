@@ -260,6 +260,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
  <div class="wrap">
   <h2 id="lnH">Everything I learned, I learned from <em>clay</em></h2>
   <div class="cloud"><span class="l">Playfulness</span><span class="m">Patience</span><span class="s">Calm</span><span class="l">Imperfection</span><span class="m">Letting go</span><span class="s">Joy</span><span class="l">Groundedness</span><span class="m">Mindfulness</span><span class="s">Flow</span><span class="l">Resilience</span><span class="m">Connection</span><span class="l">Imagination</span></div>
+  <p class="playhint">Go on, throw them around. They always come back.</p>
  </div>
 </section>
 <div class="seamwrap" aria-hidden="true" data-v="home story"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path class="st" d="M0 14.2 Q46 13.2 91 17.9 Q129 19.0 166 14.3 Q211 11.8 257 12.0 Q320 13.3 384 12.6 Q443 17.4 502 17.1 Q540 11.6 577 10.4 Q620 8.7 663 13.1 Q712 13.6 762 17.2 Q826 13.8 890 12.0 Q939 12.8 988 13.9 Q1051 11.3 1115 10.3 Q1156 10.1 1196 10.6 Q1198 11.6 1200 17.8"/><path class="br" d="M91 17.9 Q105 19.4 119 23.1 M384 12.6 Q368 9.9 353 3.6 M663 13.1 Q680 14.9 697 19.1 M762 17.2 Q786 19.7 810 25.5 M791 22.2 L808 26.1 M890 12.0 Q876 14.5 863 20.3 M988 13.9 Q1003 16.5 1018 22.8 M1115 10.3 Q1139 11.9 1163 15.6 M1144 13.5 L1157 17.7 M1196 10.6 Q1177 7.7 1158 1.1 M1173 4.9 L1157 0.3"/><path class="lf" d="M353 3.6 q-6 3 -12 0 q6 -3 12 0z"/><path class="lf" d="M810 25.5 q6 -3 12 0 q-6 3 -12 0z"/><path class="lf" d="M1018 22.8 q6 -3 12 0 q-6 3 -12 0z"/><path class="lf" d="M1163 15.6 q6 -3 12 0 q-6 3 -12 0z"/></svg></div>
@@ -350,7 +351,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
   <a class="back" href="#home">← Home</a>
   <div class="sh">
    <div><span class="kicker">Corporate workshops</span><h2 id="corpH">All work and no <em>clay?</em></h2></div>
-   <div class="scale" style="width:min(100%,400px)"><small>On a scale of cognitive engagement</small><div class="bar"></div><div class="ends"><b>Handmade</b><span>AI</span></div></div>
+   <div class="scale" style="width:min(100%,400px)"><small>On a scale of cognitive engagement</small><div class="bar play"><span class="fill"></span><span class="knob" role="slider" tabindex="0" aria-label="Drag towards AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Handmade"></span></div><div class="ends"><b>Handmade</b><span>AI</span></div><p class="quip" aria-live="polite">Try dragging it to AI</p></div>
   </div>
   <div class="quotes">
    <blockquote><p>One of the best experiences we've had at LinkedIn. The energy and effort you brought made all the difference.</p><cite><img class="av" src="img/av_prashanth.jpg" alt="R. Prashanth Vidyasagar" width="84" height="84"><span class="who"><span class="lgo" aria-hidden="true" style="--m:url(img/m_linkedin.png);width:80px;height:20px;background:currentColor;opacity:.9"></span><span>R. Prashanth Vidyasagar<br><em>LinkedIn India Culture Team</em></span></span></cite><button type="button" class="qlink" data-case>Read the LinkedIn story →</button></blockquote>
@@ -1136,6 +1137,63 @@ $('firstForm').addEventListener('submit',e=>{e.preventDefault();const n=$('first
 if(t)t.onclick=()=>{e.classList.add('fopen');t.setAttribute('aria-expanded','true');document.getElementById('fName').focus()};
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-type]'))e.classList.add('fopen')});
 if(bar&&'IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(x=>bar.classList.toggle('hide',x.isIntersecting)),{threshold:.15}).observe(e)})();
+</script>
+<style id="play">
+.scale .bar.play{background:var(--line);touch-action:none}
+.scale .bar.play:before{display:none}
+.scale .fill{position:absolute;left:-8px;top:0;bottom:0;width:calc(var(--p,0)*(100% + 8px) + 8px);border-radius:3px;background:linear-gradient(90deg,var(--primary),color-mix(in srgb,var(--primary) 45%,var(--line)))}
+.scale .knob{position:absolute;left:calc(var(--p,0)*100%);top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 7px color-mix(in srgb,var(--primary) 18%,transparent);cursor:grab;touch-action:none;z-index:1;transition:box-shadow .2s}
+.scale .knob:hover,.scale .knob.drag{box-shadow:0 0 0 11px color-mix(in srgb,var(--primary) 22%,transparent)}
+.scale .knob.drag{cursor:grabbing}
+.scale .knob:before{content:"";position:absolute;inset:-14px}
+.scale p.quip{font-family:'Mali',cursive;font-size:14px;color:var(--primary);margin:8px 0 0;min-height:1.4em;opacity:.85;transition:opacity .3s}
+.cloud span{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;will-change:transform}
+.cloud span.drag{cursor:grabbing;z-index:3}
+.playhint{font-family:'Mali',cursive;font-size:14px;color:var(--primary);opacity:.8;margin:18px 0 0}
+</style>
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the scale: pull it to AI, it springs back to Handmade */
+document.querySelectorAll('.scale .bar.play').forEach(bar=>{const k=bar.querySelector('.knob'),q=bar.parentNode.querySelector('.quip');
+ let p=0,v=0,drag=false,raf=0,t0=0;
+ const set=x=>{p=x;bar.style.setProperty('--p',Math.max(-.04,Math.min(1,x)));k.setAttribute('aria-valuenow',Math.round(Math.max(0,x)*100));k.setAttribute('aria-valuetext',x>.5?'Closer to AI':'Handmade')};
+ const say=t=>{q.textContent=t};
+ const back=()=>{cancelAnimationFrame(raf);if(R){set(0);return}let last=performance.now();
+  const step=n=>{const dt=Math.min(.032,(n-last)/1000);last=n;v+=(-180*p-14*v)*dt;set(p+v*dt);
+   if(Math.abs(p)>.002||Math.abs(v)>.01)raf=requestAnimationFrame(step);else{set(0);v=0}};raf=requestAnimationFrame(step)};
+ const pull=raw=>raw<=0?0:Math.min(1,raw-raw*raw*.32);
+ k.addEventListener('pointerdown',e=>{drag=true;k.classList.add('drag');k.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);v=0;e.preventDefault()});
+ bar.addEventListener('pointerdown',e=>{if(e.target===k)return;const r=bar.getBoundingClientRect();set(pull((e.clientX-r.left)/r.width));back()});
+ k.addEventListener('pointermove',e=>{if(!drag)return;const r=bar.getBoundingClientRect();const x=pull(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)));set(x);
+  say(x>.62?'Your hands want back in':x>.3?'Hmm, are you sure?':'Try dragging it to AI')});
+ const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.3)say('Hands win. Every time.');back()};
+ k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);
+ k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(.68,p+.17));say(p>.5?'Your hands want back in':'Hmm, are you sure?');clearTimeout(t0);t0=setTimeout(()=>{say('Hands win. Every time.');back()},450);e.preventDefault()}});
+});
+/* the values: throw them around, they come back home */
+document.querySelectorAll('.cloud').forEach(cloud=>{const box=cloud.closest('section')||cloud.parentNode;
+ cloud.querySelectorAll('span').forEach(el=>{let x=0,y=0,vx=0,vy=0,raf=0,drag=false,sx=0,sy=0,lx=0,ly=0,lt=0,lim=null,settle=0;
+  const put=()=>{el.style.transform=x||y?`translate(${x}px,${y}px) rotate(${Math.max(-14,Math.min(14,vx*.012))}deg)`:''};
+  const bounds=()=>{const b=box.getBoundingClientRect(),r=el.getBoundingClientRect(),hx=r.left-x,hy=r.top-y,m=6;
+   return{x0:b.left+m-hx,x1:b.right-m-hx-r.width,y0:b.top+m-hy,y1:b.bottom-m-hy-r.height}};
+  const run=()=>{cancelAnimationFrame(raf);let last=performance.now(),still=0,home=false;
+   const step=n=>{const dt=Math.min(.032,(n-last)/1000);last=n;
+    if(!home){vx*=Math.pow(.18,dt);vy*=Math.pow(.18,dt);x+=vx*dt;y+=vy*dt;
+     if(lim){if(x<lim.x0){x=lim.x0;vx=Math.abs(vx)*.7}if(x>lim.x1){x=lim.x1;vx=-Math.abs(vx)*.7}if(y<lim.y0){y=lim.y0;vy=Math.abs(vy)*.7}if(y>lim.y1){y=lim.y1;vy=-Math.abs(vy)*.7}}
+     if(Math.hypot(vx,vy)<40){still+=dt;if(still>.5)home=true}}
+    else{vx+=(-60*x-11*vx)*dt;vy+=(-60*y-11*vy)*dt;x+=vx*dt;y+=vy*dt}
+    put();
+    if(home&&Math.hypot(x,y)<.4&&Math.hypot(vx,vy)<2){x=y=vx=vy=0;put();el.classList.remove('drag');return}
+    raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+  el.addEventListener('pointerdown',e=>{if(R)return;drag=true;cancelAnimationFrame(raf);el.classList.add('drag');el.setPointerCapture(e.pointerId);lim=bounds();
+   sx=e.clientX-x;sy=e.clientY-y;lx=e.clientX;ly=e.clientY;lt=performance.now();vx=vy=0;e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(!drag)return;const n=performance.now(),dt=Math.max(8,n-lt)/1000;
+   const nx=Math.max(lim.x0,Math.min(lim.x1,e.clientX-sx)),ny=Math.max(lim.y0,Math.min(lim.y1,e.clientY-sy));
+   vx=vx*.4+.6*(e.clientX-lx)/dt;vy=vy*.4+.6*(e.clientY-ly)/dt;lx=e.clientX;ly=e.clientY;lt=n;x=nx;y=ny;put()});
+  const up=()=>{if(!drag)return;drag=false;if(performance.now()-lt>90){vx=vy=0}const s=Math.hypot(vx,vy);if(s>2600){vx*=2600/s;vy*=2600/s}run()};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ });});
+})();
 </script>
 </body>
 </html>
