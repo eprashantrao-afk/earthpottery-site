@@ -695,7 +695,7 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;
    <h2 id="enqH">Now let's get out and <em>clay?</em></h2>
    <p style="margin:0">Tell me what you have in mind and I'll get back to you myself.</p>
    <ul class="direct"><li>WhatsApp: <a href="https://wa.me/917389016805">+91 73890 16805</a></li><li>Email: <a href="mailto:gunjan@earthpottery.in">gunjan@earthpottery.in</a></li><li>Instagram: @earthpotterystudio</li></ul>
-   <a class="btn wa mwa" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in">Message me on WhatsApp</a>
+   <a class="btn wa mwa" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></svg>Message me on WhatsApp</a>
    <button type="button" class="btn s mform" id="mformBtn" aria-expanded="false" aria-controls="enqForm">Prefer email? Fill this in</button>
   </div>
   <form class="f" id="enqForm" novalidate>
@@ -939,7 +939,8 @@ footer .base{border-top:1px solid rgba(255,255,255,.22);margin-top:40px;padding-
 .pal small{display:block;font-size:11.5px;font-weight:600;padding:2px 2px 4px;opacity:.8}
 </style>
 <div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer"><button type="button" class="lbx" id="lbX" aria-label="Close">×</button><button type="button" class="lbn lbp" id="lbP" aria-label="Previous photo">‹</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lbn" id="lbN" aria-label="Next photo">›</button></div>
-<nav class="mbar" id="mbar" aria-label="Quick contact"><a class="btn wa" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in">WhatsApp me</a><a class="btn p" href="#enquire">Enquire</a></nav>
+<a class="btn wa wafab" id="wafab" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></svg>Message me on WhatsApp</a>
+<nav class="mbar" id="mbar" aria-label="Quick contact"><a class="btn wa" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></svg>WhatsApp me</a><a class="btn p" href="#enquire">Enquire</a></nav>
 <footer>
  <div class="wrap">
   <div class="grid">
@@ -1071,7 +1072,10 @@ $('firstForm').addEventListener('submit',e=>{e.preventDefault();const n=$('first
 <style id="mobile">
 .nudge{font-family:'Mali',cursive;font-size:clamp(16.7px,1.67vw,20.2px);color:var(--primary);display:flex;align-items:flex-end;gap:6px;margin:10px 0 8px;transition:color .5s}
 .nudge svg{width:58px;height:38px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:-14px}
-.mbar,.mwa,.mform,.ann-s,.swipehint{display:none}
+.mbar,.mform,.ann-s,.swipehint{display:none}
+.mwa{display:inline-flex;gap:8px;margin-top:22px}
+.wafab{position:fixed;right:24px;bottom:24px;z-index:30;display:inline-flex;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.18);transition:transform .25s,opacity .25s}
+.wafab.hide{transform:translateY(20px);opacity:0;pointer-events:none}
 @media (max-width:700px){
  section{padding:38px 0}
  input,select,textarea{font-size:16px!important}
@@ -1125,8 +1129,9 @@ $('firstForm').addEventListener('submit',e=>{e.preventDefault();const n=$('first
  #enquire:not(.fopen) #enqForm{display:none}
  #enquire.fopen .mform{display:none}
  /* sticky contact bar */
+ .wafab{display:none}
  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--headerBg);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s}
- .mbar .btn{flex:1;justify-content:center;min-height:48px}
+ .mbar .btn{flex:1;justify-content:center;min-height:48px;gap:8px}
  .mbar.hide{transform:translateY(110%)}
  body{padding-bottom:76px}
 }
@@ -1136,7 +1141,7 @@ $('firstForm').addEventListener('submit',e=>{e.preventDefault();const n=$('first
 (()=>{const e=document.getElementById('enquire'),bar=document.getElementById('mbar'),t=document.getElementById('mformBtn');
 if(t)t.onclick=()=>{e.classList.add('fopen');t.setAttribute('aria-expanded','true');document.getElementById('fName').focus()};
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-type]'))e.classList.add('fopen')});
-if(bar&&'IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(x=>bar.classList.toggle('hide',x.isIntersecting)),{threshold:.15}).observe(e)})();
+if(bar&&'IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(x=>{bar.classList.toggle('hide',x.isIntersecting);const fb=document.getElementById('wafab');if(fb)fb.classList.toggle('hide',x.isIntersecting)}),{threshold:.15}).observe(e)})();
 </script>
 <style id="play">
 .scale .bar.play{background:var(--line);touch-action:none}
