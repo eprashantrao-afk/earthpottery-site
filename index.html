@@ -36,6 +36,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .seamwrap .st{stroke-width:1.6}.seamwrap .br{stroke-width:1.1}.seamwrap .lf{stroke-width:1;fill:currentColor;fill-opacity:.35}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+
 </head>
 <body>
 
@@ -51,7 +52,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 .nav .r{display:flex;gap:10px}
 @media (max-width:1100px){.nav{grid-template-columns:1fr auto}.nav nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;gap:0;padding-bottom:12px}.nav nav.open{display:flex}.nav nav a{font-size:18px;padding:11px 0;border-bottom:1px solid var(--line)}.menu{display:inline-flex}}
 </style>
-<div class="announce"><span id="annText">Booking team workshops and festive gifting for 2027 · <a href="#enquire">Plan yours</a></span></div>
+<div class="announce"><span id="annText"><span class="ann-l">Booking team workshops and festive gifting for 2027</span><span class="ann-s">Now booking 2027 workshops</span> · <a href="#enquire">Plan yours</a></span></div>
 <header>
  <div class="wrap nav">
   <a href="#home" class="logo-row" id="logoTop" aria-label="Earth Pottery home"></a>
@@ -265,6 +266,8 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 <section class="chapters" data-v="home" aria-labelledby="chH">
  <div class="wrap">
   <h2 id="chH" class="chH">So, what can I do <em>for you?</em></h2>
+  <p class="swipehint">Swipe to see all four →</p>
+  <div class="chs">
   <article class="ch">
    <img src="img/li_wide.jpg" alt="Gunjan leading a clay workshop for a room of LinkedIn employees" loading="lazy">
    <div>
@@ -308,6 +311,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
     <a class="btn p" href="#custom">See custom orders</a>
    </div>
   </article>
+  </div>
  </div>
 </section>
 <div class="seamwrap" aria-hidden="true" data-v="home"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path class="st" d="M0 15.1 Q54 16.3 109 13.3 Q150 13.0 191 15.4 Q255 11.7 319 13.4 Q379 14.2 440 10.3 Q491 13.2 541 11.6 Q591 14.9 641 14.9 Q702 11.8 762 14.2 Q824 12.0 885 12.6 Q923 11.2 962 13.7 Q1019 17.2 1075 15.7 Q1111 11.6 1147 12.0 Q1174 10.6 1200 13.8"/><path class="br" d="M109 13.3 Q88 11.4 68 7.1 M84 9.6 L72 4.8 M191 15.4 Q164 17.8 138 23.5 M159 20.3 L143 23.9 M319 13.4 Q347 15.1 375 19.0 M641 14.9 Q656 17.8 671 24.5 M659 20.6 L674 24.6"/><path class="lf" d="M138 23.5 q-6 -3 -12 0 q6 3 12 0z"/><path class="lf" d="M375 19.0 q6 -3 12 0 q-6 3 -12 0z"/></svg></div>
@@ -647,6 +651,7 @@ dialog.case::backdrop{background:rgba(20,16,12,.55)}
    <div><span class="kicker">Collections</span><h2 id="collH">Pick a <em>world</em></h2><span class="soon top">Coming soon. Online orders open shortly.</span></div>
    <p style="font-family:'Mali',cursive;font-size:clamp(26px,2.6vw,34px);line-height:1.2;color:var(--primary)">No two alike.</p>
   </div>
+  <p class="nudge"><span>Tap a world you like, and watch the colours change</span><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M3 6 C22 2 44 6 54 20 C59 27 59 33 57 39"/><path d="M49 32 C52 35 55 38 57 40 C59 36 61 33 64 30"/></svg></p>
   <div class="worlds" role="group" aria-label="Collections">
    <button type="button" class="world" data-w="nature" style="--hb:#4A7358;background-image:url(col/cover4.jpg)"><svg class="hb" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M24 9 C120 5 262 11 377 7 C391 7 394 19 393 31 C395 82 390 128 394 171 C394 186 383 193 369 192 C258 196 142 189 27 193 C13 193 7 184 7 170 C5 121 10 72 6 27 C6 15 12 9 24 8 L35 4"/></svg><span><b>The Nature Collective</b><small>Being in nature</small></span></button>
    <button type="button" class="world" data-w="sunset" style="--hb:#C96A2B;background-image:url(col/cover23.jpg)"><svg class="hb" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M22 7 C130 10 250 5 380 9 C392 10 394 21 392 33 C391 84 395 126 392 169 C391 185 382 192 368 193 C262 189 136 195 25 191 C12 191 6 182 8 168 C10 118 5 74 8 25 C9 13 14 7 26 8 M368 193 L379 197"/></svg><span><b>The Sunset Collection</b><small>Slow and at peace</small></span></button>
@@ -689,6 +694,8 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;
    <h2 id="enqH">Now let's get out and <em>clay?</em></h2>
    <p style="margin:0">Tell me what you have in mind and I'll get back to you myself.</p>
    <ul class="direct"><li>WhatsApp: <a href="https://wa.me/917389016805">+91 73890 16805</a></li><li>Email: <a href="mailto:gunjan@earthpottery.in">gunjan@earthpottery.in</a></li><li>Instagram: @earthpotterystudio</li></ul>
+   <a class="btn wa mwa" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in">Message me on WhatsApp</a>
+   <button type="button" class="btn s mform" id="mformBtn" aria-expanded="false" aria-controls="enqForm">Prefer email? Fill this in</button>
   </div>
   <form class="f" id="enqForm" novalidate>
    <label>Your name<input id="fName" name="name" autocomplete="name" required></label>
@@ -931,6 +938,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.22);margin-top:40px;padding-
 .pal small{display:block;font-size:11.5px;font-weight:600;padding:2px 2px 4px;opacity:.8}
 </style>
 <div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer"><button type="button" class="lbx" id="lbX" aria-label="Close">×</button><button type="button" class="lbn lbp" id="lbP" aria-label="Previous photo">‹</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lbn" id="lbN" aria-label="Next photo">›</button></div>
+<nav class="mbar" id="mbar" aria-label="Quick contact"><a class="btn wa" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in">WhatsApp me</a><a class="btn p" href="#enquire">Enquire</a></nav>
 <footer>
  <div class="wrap">
   <div class="grid">
@@ -1028,6 +1036,7 @@ const route=first=>{const h=location.hash.slice(1);if(!lb.hidden)lbClose();let v
  if(W[h])v='collections';else if(VIEWS.includes(h))v=h;else if(!h||h==='top')v='home';else if(h==='gifting'){v='corporate';sub=h}else if(h==='studio-sessions'){v='studio';sub=h}else{v=view||'home';sub=h}
  const changed=v!==view;show(v);
  if(W[h])setWorld(h,!first||true);
+ else if(v==='collections'&&!active)setWorld('nature');
  if(sub){const el=document.getElementById(sub);if(el)el.scrollIntoView()}else if(changed&&!W[h])scrollTo(0,0)};
 route(true);addEventListener('hashchange',()=>route(false));
 const nav=$('mainnav'),mb=$('menuBtn');
@@ -1058,5 +1067,74 @@ $('firstForm').addEventListener('submit',e=>{e.preventDefault();const n=$('first
 }
 </script>
 
+<style id="mobile">
+.nudge{font-family:'Mali',cursive;font-size:clamp(19px,1.9vw,23px);color:var(--primary);display:flex;align-items:flex-end;gap:6px;margin:10px 0 8px;transition:color .5s}
+.nudge svg{width:58px;height:38px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:-14px}
+.mbar,.mwa,.mform,.ann-s,.swipehint{display:none}
+@media (max-width:700px){
+ section{padding:44px 0}
+ .announce{font-size:13px;padding:7px var(--gut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ann-l{display:none}.ann-s{display:inline}
+ .nav .r>.btn{display:none}
+ /* hero: headline and one line first, then a smaller photo */
+ .hero{padding:28px 0 36px}
+ .hero .grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ .hero .grid>div{display:contents}
+ .hero h1{order:1;font-size:40px;margin:0 0 12px}
+ .hero h1+p{order:2;margin:0 0 22px}
+ .hero h1+p+p,.hero .words{display:none}
+ .hero .portrait{order:3;width:min(72%,270px);margin:0 auto}
+ .hero .portrait figcaption{left:-14px;bottom:20px;font-size:18px;padding:10px 16px}
+ .hero blockquote{order:4;margin:26px 0 0;padding-top:18px;font-size:20px}
+ /* offers become swipeable cards */
+ .chapters{padding:40px 0 8px}
+ .chH{margin:0 0 6px}
+ .swipehint{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--primary);margin:0 0 16px}
+ .chs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gut));padding:4px var(--gut) 18px;scrollbar-width:none}
+ .chs::-webkit-scrollbar{display:none}
+ .chs .ch{flex:0 0 84%;scroll-snap-align:center;display:flex;flex-direction:column;gap:0;margin:0;background:var(--surface);border-radius:22px;overflow:hidden;transition:background-color .5s}
+ .chs .ch img{aspect-ratio:4/3;border-radius:0;order:0}
+ .chs .ch>div{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+ .chs .ch h3{font-size:25px;margin:4px 0 8px}
+ .chs .ch p{font-size:15.5px;margin:0 0 10px}
+ .chs .ch .price{margin:0 0 14px}
+ .chs .ch .nta{margin:0 0 14px}
+ .chs .ch .btn{margin-top:auto;align-self:flex-start}
+ .chs .also2,.chs .findat,.chs .chq{display:none}
+ /* quotes swipe one at a time */
+ .quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));padding:0 var(--gut) 6px;scrollbar-width:none}
+ .quotes::-webkit-scrollbar{display:none}
+ .quotes{align-items:flex-start}
+ .quotes blockquote{flex:0 0 86%;scroll-snap-align:center;padding:22px 20px;gap:12px}
+ .quotes blockquote:before{font-size:64px;height:22px}
+ .quotes p{font-size:18.5px}
+ .quotes .av{width:56px;height:56px}
+ .quotes cite{gap:12px}
+ /* how it works: compact 2x2 */
+ .steps{margin:28px 0 24px}
+ .steps ol{grid-template-columns:1fr 1fr!important;gap:18px 14px}
+ .steps li{padding:0!important}
+ .steps .si{width:42px;height:42px;margin-bottom:6px}
+ .steps b{font-size:15px}.steps span{font-size:13.5px}
+ /* enquire: WhatsApp first, form on request */
+ .mwa{display:flex;margin-top:22px;justify-content:center}
+ .mform{display:flex;margin-top:10px;justify-content:center}
+ #enquire .direct{display:none}
+ #enquire:not(.fopen) #enqForm{display:none}
+ #enquire.fopen .mform{display:none}
+ /* sticky contact bar */
+ .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--headerBg);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s}
+ .mbar .btn{flex:1;justify-content:center;min-height:48px}
+ .mbar.hide{transform:translateY(110%)}
+ body{padding-bottom:76px}
+}
+.btn.wa{background:#2E7D4F;color:#fff;border-color:#2E7D4F}
+</style>
+<script>
+(()=>{const e=document.getElementById('enquire'),bar=document.getElementById('mbar'),t=document.getElementById('mformBtn');
+if(t)t.onclick=()=>{e.classList.add('fopen');t.setAttribute('aria-expanded','true');document.getElementById('fName').focus()};
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-type]'))e.classList.add('fopen')});
+if(bar&&'IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(x=>bar.classList.toggle('hide',x.isIntersecting)),{threshold:.15}).observe(e)})();
+</script>
 </body>
 </html>
