@@ -46,10 +46,10 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 .nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;min-height:74px}
 .logo-row{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .nav nav{display:flex;justify-content:center;gap:30px;font-weight:600;font-size:15.5px}
-.nav nav a{text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}.nav nav a:hover,.nav nav a[aria-current=page]{border-color:var(--primary)}
+.nav nav a{text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:1.5px solid transparent}.nav nav a:hover,.nav nav a[aria-current=page]{border-color:var(--primary)}
 .menu{width:46px;height:46px;border-radius:23px;border:1.5px solid var(--ink);background:none;color:var(--ink);display:none;align-items:center;justify-content:center;cursor:pointer}
 .nav .r{display:flex;gap:10px}
-@media (max-width:900px){.nav{grid-template-columns:1fr auto}.nav nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;gap:0;padding-bottom:12px}.nav nav.open{display:flex}.nav nav a{font-size:18px;padding:11px 0;border-bottom:1px solid var(--line)}.menu{display:inline-flex}}
+@media (max-width:1100px){.nav{grid-template-columns:1fr auto}.nav nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;gap:0;padding-bottom:12px}.nav nav.open{display:flex}.nav nav a{font-size:18px;padding:11px 0;border-bottom:1px solid var(--line)}.menu{display:inline-flex}}
 </style>
 <div class="announce"><span id="annText">Booking team workshops and festive gifting for 2027 · <a href="#enquire">Plan yours</a></span></div>
 <header>
@@ -117,6 +117,8 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 .hero .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 .hero h1{font-size:clamp(40px,4.4vw,60px);line-height:1.1;margin:4px 0 24px}
+.hero h1 em{display:block}
+@media (min-width:821px) and (max-width:1100px){.words{gap:6px}.words span{font-size:12.5px;padding:7px 11px;white-space:nowrap}}
 .hero p{margin:0 0 18px;max-width:580px;font-size:clamp(17px,1.4vw,18.5px)}
 .hero blockquote{margin:26px 0 22px;padding-top:24px;border-top:1px solid rgba(51,41,31,.15);font-family:var(--hand);font-size:clamp(22px,2.1vw,28px);line-height:1.35;color:var(--primary);max-width:600px}
 .words{display:flex;flex-wrap:wrap;gap:10px}
