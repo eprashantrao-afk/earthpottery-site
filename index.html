@@ -61,7 +61,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 <header>
  <div class="wrap nav">
   <a href="#home" class="logo-row" id="logoTop" aria-label="Earth Pottery home"></a>
-  <nav id="mainnav" aria-label="Main"><a href="#story">Our story</a><div class="dd" data-views="corporate studio linkedin nanonets"><a class="ddb" href="#corporate">Workshops</a><div class="ddm"><a href="#corporate">Corporate workshops</a><a href="#studio">Studio workshops</a></div></div><div class="dd" data-views="markets"><a class="ddb" href="#markets">Pop-ups &amp; markets</a><div class="ddm"><a href="#markets">Corporate pop-ups</a><a href="#makers">Makers' markets</a></div></div><div class="dd" data-views="collections"><a class="ddb" href="#collections">Hand-made collections</a><div class="ddm"><a href="#nature">The Nature Collection</a><a href="#sunset">The Sunset Collection</a><a href="#aqua">The Aqua Collection</a><a href="#custom">Made to order</a></div></div></nav>
+  <nav id="mainnav" aria-label="Main"><div class="dd" data-views="corporate studio linkedin nanonets"><a class="ddb" href="#corporate">Workshops</a><div class="ddm"><a href="#corporate">Corporate workshops</a><a href="#studio">Studio workshops</a></div></div><div class="dd" data-views="markets"><a class="ddb" href="#markets">Pop-ups &amp; markets</a><div class="ddm"><a href="#markets">Corporate pop-ups</a><a href="#makers">Makers' markets</a></div></div><div class="dd" data-views="collections"><a class="ddb" href="#collections">Hand-made collections</a><div class="ddm"><a href="#nature">The Nature Collection</a><a href="#sunset">The Sunset Collection</a><a href="#aqua">The Aqua Collection</a><a href="#custom">Made to order</a></div></div></nav>
   <div class="r"><a class="btn p" href="#enquire">Enquire</a><button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
  </div>
 </header>
@@ -247,7 +247,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 <section class="hero" id="story" data-v="home story" aria-labelledby="storyH">
  
  <div class="wrap grid">
-  <figure class="portrait"><img src="img/gunjan.jpg" alt="Gunjan smiling at the potter's wheel with clay on her hands" width="825" height="1100"><figcaption>Gunjan Virwani</figcaption></figure>
+  <figure class="portrait"><img src="img/gunjan.jpg" alt="Gunjan smiling at the potter's wheel with clay on her hands" width="825" height="1100"><figcaption>Gunjan Virwani<small>Maker, Earth Pottery Studio</small></figcaption></figure>
   <div>
    <h1 id="storyH">As in nature, <em>so in pottery.</em></h1>
    <p class="lead">In Hindi, <span lang="hi">अर्थ</span> (Arth) means meaning, and Earth has beautiful elements for us to cherish.</p>
@@ -327,16 +327,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
  </div>
 </section>
 
-<section class="process wrap" data-v="story" aria-labelledby="prH">
- <h2 id="prH">From nature to your <em>hands</em></h2>
- <ol>
-  <li><img src="img/forest.jpg" alt="Turahalli forest" loading="lazy"><b>Find</b><span>It starts in Turahalli forest, soaking up the green and collecting flowers.</span></li>
-  <li><img src="img/g_shape.jpg" alt="Gunjan shaping clay on the wheel" loading="lazy" style="object-position:50% 30%"><b>Shape</b><span>Every piece is shaped by hand at my studio in Banashankari.</span></li>
-  <li><img src="col/p9.jpg" alt="A daisy field mug, hand-painted" loading="lazy"><b>Paint</b><span>Then hand-painted with the colours of meadows, sunsets and the sea.</span></li>
-  <li><img src="col/p26.jpg" alt="A sunset bowl, fired and finished" loading="lazy"><b>Fire</b><span>Fired and finished, made for you to use every day. No two alike.</span></li>
- </ol>
-</section>
-<section class="findme wrap" data-v="story" aria-labelledby="fmH">
+<section class="findme wrap" data-v="home" aria-labelledby="fmH">
  <h2 id="fmH" style="margin-bottom:20px">Where to <em>find me</em></h2>
  <div class="box">
   <div><h3>At my studio</h3><p>Banashankari 6th Stage, Bengaluru. Near Turahalli forest.</p></div>
@@ -939,7 +930,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.22);margin-top:40px;padding-
  <div class="wrap">
   <div class="grid">
    <span id="logoFoot"></span>
-   <ul><li><a href="#corporate">Corporate workshops</a></li><li><a href="#studio">Studio workshops</a></li><li><a href="#markets">Pop-up markets</a></li><li><a href="#collections">Hand-made collections</a></li><li><a href="#custom">Made to order</a></li><li><a href="#story">Our story</a></li></ul>
+   <ul><li><a href="#corporate">Corporate workshops</a></li><li><a href="#studio">Studio workshops</a></li><li><a href="#markets">Pop-up markets</a></li><li><a href="#collections">Hand-made collections</a></li><li><a href="#custom">Made to order</a></li></ul>
    <ul><li>gunjan@earthpottery.in</li><li>+91 73890 16805</li><li>@earthpotterystudio</li><li>Banashankari 6th Stage, Bengaluru</li></ul>
   </div>
   <div class="base"><span>© Earth Pottery</span><span class="hw">Made with my hands and heart</span></div>
@@ -1023,13 +1014,13 @@ document.querySelectorAll('.cgal img,.chero img').forEach(im=>im.addEventListene
 const lbClose=()=>{lb.hidden=true;document.body.style.overflow=''};
 $('lbX').onclick=lbClose;$('lbP').onclick=()=>{lbI=(lbI-1+lbSet.length)%lbSet.length;lbShow()};$('lbN').onclick=()=>{lbI=(lbI+1)%lbSet.length;lbShow()};
 lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')$('lbP').click();if(e.key==='ArrowRight')$('lbN').click()});
-const VIEWS=['home','story','corporate','studio','markets','collections','linkedin','nanonets'];let view=null;
+const VIEWS=['home','corporate','studio','markets','collections','linkedin','nanonets'];let view=null;
 const show=v=>{document.querySelectorAll('[data-v]').forEach(el=>{el.hidden=!el.dataset.v.split(' ').includes(v)});
  document.querySelectorAll('.seamwrap:not([data-v])').forEach(s=>{const n=s.nextElementSibling;s.hidden=!!(n&&n.hidden)});
  document.querySelectorAll('#mainnav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
  view=v};
 const route=first=>{const h=location.hash.slice(1);if(!lb.hidden)lbClose();let v,sub=null;
- if(W[h])v='collections';else if(VIEWS.includes(h))v=h;else if(!h||h==='top')v='home';else if(h==='gifting'){v='corporate';sub=h}else if(h==='studio-sessions'){v='studio';sub=h}else if(h==='makers'){v='markets';sub=h}else{v=view||'home';sub=h}
+ if(W[h])v='collections';else if(VIEWS.includes(h))v=h;else if(!h||h==='top')v='home';else if(h==='gifting'){v='corporate';sub=h}else if(h==='studio-sessions'){v='studio';sub=h}else if(h==='makers'){v='markets';sub=h}else if(h==='story'){v='home'}else{v=view||'home';sub=h}
  const changed=v!==view;show(v);
  if(W[h])setWorld(h,!first||true);
  else if(v==='collections'&&!active)setWorld('nature');
@@ -1351,12 +1342,12 @@ const foot=document.querySelector('footer');if(foot&&'IntersectionObserver' in w
 @media (max-width:1100px){.nav nav .ddb{pointer-events:auto!important;cursor:pointer!important}}
 </style>
 <style id="why">
-.hero .lead{font-family:var(--hand);font-size:clamp(20px,1.6vw,23px);line-height:1.5;margin:22px 0 16px;max-width:none}
-.hero .lead span{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",var(--hand)}
+.hero .lead{margin:22px 0 14px}
+.hero .lead span{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",var(--sans);font-weight:500}
 .hero .lead em{font-family:'Mali',cursive;font-style:normal;color:var(--primary);font-size:.95em;white-space:nowrap}
 .hero .hand{font-family:'Mali',cursive;color:var(--primary);font-size:clamp(17px,1.35vw,19.5px);line-height:1.55;margin:0 0 16px}.hero .ca{margin-bottom:28px}.hero .grid>div>p{max-width:none}.hero .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 @media (max-width:700px){.hero .grid>div>*{order:2}.hero .grid>div>h1{order:1}
- .hero .lead{font-size:19px;margin:10px 0 14px}.hero h1+p+p{display:block}.hero p{margin-bottom:14px}.hero .ca{margin-bottom:22px}
+ .hero .lead{margin:10px 0 14px}.hero h1+p+p{display:block}.hero p{margin-bottom:14px}.hero .ca{margin-bottom:22px}
  .hero .grid>div>.hacts{margin-top:0;margin-bottom:26px}}
 </style>
 <style id="wamini">
@@ -1365,5 +1356,10 @@ const foot=document.querySelector('footer');if(foot&&'IntersectionObserver' in w
 .wafab.mini svg{width:24px;height:24px}
 </style>
 <script>(()=>{const f=document.getElementById('wafab');if(!f)return;const u=()=>f.classList.toggle('mini',scrollY>240);addEventListener('scroll',u,{passive:true});addEventListener('hashchange',()=>setTimeout(u,50));u()})();</script>
+<style id="tidy">
+.hero .portrait figcaption{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.hero .portrait figcaption small{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:3px}
+@media (min-width:701px){.hero{padding-bottom:clamp(30px,3.5vw,48px)}.trust{padding-top:clamp(16px,2vw,24px)}}
+@media (max-width:700px){.hero .portrait figcaption small{font-size:11px}}
+</style>
 </body>
 </html>
