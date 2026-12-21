@@ -118,7 +118,8 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 .hero .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
 .hero h1{font-size:clamp(35.2px,3.87vw,52.8px);line-height:1.1;margin:4px 0 24px}
-.hero h1 em{display:block}
+.hero h1{white-space:nowrap;font-size:clamp(26px,3.3vw,46px)}
+.hero h1 em{display:inline;font-family:'Mali',cursive;font-style:normal;font-size:.92em}
 @media (min-width:821px) and (max-width:1100px){.words{gap:6px}.words span{font-size:12.5px;padding:7px 11px;white-space:nowrap}}
 .hero p{margin:0 0 18px;max-width:580px;font-size:clamp(15px,1.23vw,16.3px)}
 .hero blockquote{margin:26px 0 22px;padding-top:24px;border-top:1px solid rgba(51,41,31,.15);font-family:var(--hand);font-size:clamp(19.4px,1.85vw,24.6px);line-height:1.35;color:var(--primary);max-width:600px}
@@ -343,7 +344,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
   <a class="back" href="#home">← Home</a>
   <div class="sh">
    <div><h2 id="corpH">All work and no <em>clay?</em></h2></div>
-   <div class="scale" style="width:min(100%,400px)"><small>On a scale of cognitive engagement</small><div class="bar play"><span class="fill"></span><span class="knob" role="slider" tabindex="0" aria-label="Drag towards AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Handmade"></span></div><div class="ends"><b>Handmade</b><span>AI</span></div></div>
+   <div class="scale" style="width:min(100%,400px)"><small>On a scale of cognitive engagement</small><div class="bar play"><span class="fill"></span><span class="knob" role="slider" tabindex="0" aria-label="Drag towards AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Handmade"></span></div><div class="ends"><b>Handmade</b><span>AI</span></div><p class="quip" aria-live="polite"></p></div>
   </div>
   <div class="quotes">
    <blockquote><p>One of the best experiences we've had at LinkedIn. The energy and effort you brought made all the difference.</p><cite><img class="av" src="img/av_prashanth.jpg" alt="R. Prashanth Vidyasagar" width="84" height="84"><span class="who"><span class="lgo" aria-hidden="true" style="--m:url(img/m_linkedin.png);width:80px;height:20px;background:currentColor;opacity:.9"></span><span>R. Prashanth Vidyasagar<br><em>LinkedIn India Culture Team</em></span></span></cite><button type="button" class="qlink" data-case>Read the LinkedIn story →</button></blockquote>
@@ -357,7 +358,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 
 <div class="hands in"  aria-labelledby="hdH">
  <div>
-  <h2 id="hdH">When you work with your <em>hands</em></h2>
+  <h2 id="hdH">For teams that truly care about <em>their people</em></h2>
   <div class="hgrid">
    <div><svg class="ic big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 15c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><h3>Sparks creativity</h3><b class="big">1/3</b><p>of your brain's motor cortex wakes up. Fresh thinking, new ideas.</p><cite>Dr. Kelly Lambert, University of Richmond</cite></div>
    <div><svg class="ic big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10c3-3 6 3 9 0s6 3 9 0"/><path d="M3 16c3-3 6 3 9 0s6 3 9 0"/></svg><h3>Lowers cortisol</h3><b class="big">75%</b><p>of people had lower cortisol after a short session of making.</p><cite>Drexel University, Art Therapy journal, 2016</cite></div>
@@ -371,7 +372,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
   </div>
 <div class="twigline" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path class="st" d="M0 14.4 Q40 13.7 79 12.4 Q130 11.3 181 12.2 Q224 11.2 267 16.0 Q321 19.0 375 17.9 Q417 19.6 460 17.2 Q500 16.8 540 16.2 Q594 15.5 648 10.6 Q705 10.7 763 11.4 Q808 12.7 853 13.2 Q906 16.2 959 13.4 Q1022 13.6 1086 14.9 Q1128 11.7 1170 10.5 Q1185 13.6 1200 15.4"/><path class="br" d="M79 12.4 Q62 14.1 46 18.0 M59 15.8 L47 20.7 M181 12.2 Q152 15.1 124 21.8 M460 17.2 Q475 15.0 490 10.0 M648 10.6 Q628 13.1 608 18.9 M624 15.6 L607 18.7 M763 11.4 Q745 8.8 726 2.7 M853 13.2 Q876 11.2 899 6.6 M880 9.3 L898 5.7 M1170 10.5 Q1198 8.9 1226 5.4 M1203 7.4 L1215 3.8"/><path class="lf" d="M46 18.0 q-6 -3 -12 0 q6 3 12 0z"/><path class="lf" d="M124 21.8 q-6 -3 -12 0 q6 3 12 0z"/><path class="lf" d="M490 10.0 q6 3 12 0 q-6 -3 -12 0z"/><path class="lf" d="M726 2.7 q-6 3 -12 0 q6 -3 12 0z"/><path class="lf" d="M899 6.6 q6 3 12 0 q-6 -3 -12 0z"/></svg></div>
   <div class="steps">
-   <h3>How it works</h3>
+   <h3>How we can work together</h3>
    <ol>
     <li><span class="si"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8"/></svg></span><b>Tell me about your team</b><span>Your date, team size and venue.</span></li>
     <li><span class="si"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span><b>I plan it around you</b><span>A theme that fits, like Earth Day, and everything your team needs.</span></li>
@@ -612,7 +613,7 @@ dialog.case::backdrop{background:rgba(20,16,12,.55)}
    <div><svg class="ic big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg><b>Any day pop-ups</b><span>Like the one at Unity. A few hours, one stall, lots of happy desks.</span></div>
   </div>
   <div class="steps mk">
-   <h3>How it works</h3>
+   <h3>How we can work together</h3>
    <ol>
     <li><span class="si"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8"/></svg></span><b>Pick a date</b><span>Tell me the occasion and where in your office.</span></li>
     <li><span class="si"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span><b>I curate the stall</b><span>Pieces that fit the moment, from mugs to luminaries.</span></li>
@@ -1149,7 +1150,7 @@ if(bar&&'IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(
 document.querySelectorAll('.scale .bar.play').forEach(bar=>{const k=bar.querySelector('.knob'),q=bar.parentNode.querySelector('.quip');
  let p=0,v=0,drag=false,raf=0,t0=0;
  const set=x=>{p=x;bar.style.setProperty('--p',Math.max(-.04,Math.min(1,x)));k.setAttribute('aria-valuenow',Math.round(Math.max(0,x)*100));k.setAttribute('aria-valuetext',x>.5?'Closer to AI':'Handmade')};
- const say=t=>{q.textContent=t};
+ const say=t=>{if(!q)return;q.textContent=t;q.style.opacity=t?1:0};
  const back=()=>{cancelAnimationFrame(raf);if(R){set(0);return}let last=performance.now();
   const step=n=>{const dt=Math.min(.032,(n-last)/1000);last=n;v+=(-180*p-14*v)*dt;set(p+v*dt);
    if(Math.abs(p)>.002||Math.abs(v)>.01)raf=requestAnimationFrame(step);else{set(0);v=0}};raf=requestAnimationFrame(step)};
@@ -1157,10 +1158,10 @@ document.querySelectorAll('.scale .bar.play').forEach(bar=>{const k=bar.querySel
  k.addEventListener('pointerdown',e=>{drag=true;k.classList.add('drag');k.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);v=0;e.preventDefault()});
  bar.addEventListener('pointerdown',e=>{if(e.target===k)return;const r=bar.getBoundingClientRect();set(pull((e.clientX-r.left)/r.width));back()});
  k.addEventListener('pointermove',e=>{if(!drag)return;const r=bar.getBoundingClientRect();const x=pull(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)));set(x);
-  say(x>.62?'Your hands want back in':x>.3?'Hmm, are you sure?':'Try dragging it to AI')});
- const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.3)say('Hands win. Every time.');back()};
- k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);
- k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(.68,p+.17));say(p>.5?'Your hands want back in':'Hmm, are you sure?');clearTimeout(t0);t0=setTimeout(()=>{say('Hands win. Every time.');back()},450);e.preventDefault()}});
+  say(x>.62?'Come back!':x>.3?'Hmm, sure?':'')});
+ const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.3){say('Hands win.');clearTimeout(t0);t0=setTimeout(()=>say(''),1800)}else say('');back()};
+ k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);k.addEventListener('lostpointercapture',up);window.addEventListener('blur',up);
+ k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(.68,p+.17));say(p>.5?'Come back!':'Hmm, sure?');clearTimeout(t0);t0=setTimeout(()=>{say('Hands win.');back();t0=setTimeout(()=>say(''),1800)},450);e.preventDefault()}});
 });
 /* the values: throw them around, they come back home */
 document.querySelectorAll('.cloud').forEach(cloud=>{const box=cloud.closest('section')||cloud.parentNode;
@@ -1223,5 +1224,16 @@ document.querySelectorAll('.cloud').forEach(cloud=>{const box=cloud.closest('sec
 .mknames span:hover img{filter:none;opacity:1}
 </style>
 <script>(()=>{const t=document.querySelector('.chapters .chs');if(t)document.querySelectorAll('.chb').forEach(b=>b.onclick=()=>{const c=t.querySelector('.ch');t.scrollBy({left:(c.offsetWidth+20)*+b.dataset.d,behavior:'smooth'})})})();</script>
+<style id="knobfix">
+@media (max-width:700px){.hero h1{font-size:6.2vw!important}}
+.scale p.quip{font-family:'Mali',cursive;font-size:14px;color:var(--primary);margin:8px 0 0;min-height:1.4em;opacity:0;transition:opacity .3s}
+.scale .knob{left:0;transform:translateX(calc(var(--p,0)*var(--bw,300px)));animation:none!important;will-change:transform}
+.scale .knob.drag{transform:translateX(calc(var(--p,0)*var(--bw,300px))) scale(1.1)}
+.scale .knob:before{content:"";position:absolute;inset:0;background:url(img/flower_knob.svg) center/contain no-repeat;animation:wobble 2.6s ease-in-out infinite}
+.scale .knob{background:none!important}
+.scale .knob:hover:before{animation-duration:1.1s}.scale .knob.drag:before{animation:none}
+@media (prefers-reduced-motion:reduce){.scale .knob:before{animation:none}}
+</style>
+<script>(()=>{const b=document.querySelector('.scale .bar.play');if(!b)return;const s=()=>b.style.setProperty('--bw',b.clientWidth+'px');s();new ResizeObserver(s).observe(b)})();</script>
 </body>
 </html>
