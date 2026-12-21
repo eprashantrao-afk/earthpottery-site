@@ -7,7 +7,12 @@
 <meta name="description" content="Earth Pottery is Gunjan Virwani's home-grown pottery studio in Bangalore. Corporate clay workshops, the Forest & Clay Experience, pop-up markets and hand-painted pieces, never mass-produced.">
 <meta property="og:title" content="Earth Pottery - As in nature, so in pottery">
 <meta property="og:description" content="Handmade, hand-painted pottery and clay workshops for teams and small groups in Bangalore.">
-<meta property="og:image" content="https://earthpottery.in/img/gunjan.jpg">
+<meta property="og:image" content="https://earthpottery.in/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://earthpottery.in/img/og-card.jpg">
 <meta property="og:url" content="https://earthpottery.in/">
 <link rel="icon" type="image/png" href="img/favicon-blue.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
@@ -56,7 +61,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 <header>
  <div class="wrap nav">
   <a href="#home" class="logo-row" id="logoTop" aria-label="Earth Pottery home"></a>
-  <nav id="mainnav" aria-label="Main"><a href="#story">Our story</a><div class="dd" data-views="corporate studio linkedin nanonets"><button type="button" class="ddb" aria-expanded="false">Workshops</button><div class="ddm"><a href="#corporate">Corporate workshops</a><a href="#studio">Studio workshops</a></div></div><div class="dd" data-views="markets"><button type="button" class="ddb" aria-expanded="false">Pop-ups &amp; markets</button><div class="ddm"><a href="#markets">Corporate pop-ups</a><a href="#makers">Makers' markets</a></div></div><div class="dd" data-views="collections"><button type="button" class="ddb" aria-expanded="false">Collections</button><div class="ddm"><a href="#nature">The Nature Collection</a><a href="#sunset">The Sunset Collection</a><a href="#aqua">The Aqua Collection</a><a href="#custom">Made to order</a></div></div></nav>
+  <nav id="mainnav" aria-label="Main"><a href="#story">Our story</a><div class="dd" data-views="corporate studio linkedin nanonets"><a class="ddb" href="#corporate">Workshops</a><div class="ddm"><a href="#corporate">Corporate workshops</a><a href="#studio">Studio workshops</a></div></div><div class="dd" data-views="markets"><a class="ddb" href="#markets">Pop-ups &amp; markets</a><div class="ddm"><a href="#markets">Corporate pop-ups</a><a href="#makers">Makers' markets</a></div></div><div class="dd" data-views="collections"><a class="ddb" href="#collections">Hand-made collections</a><div class="ddm"><a href="#nature">The Nature Collection</a><a href="#sunset">The Sunset Collection</a><a href="#aqua">The Aqua Collection</a><a href="#custom">Made to order</a></div></div></nav>
   <div class="r"><a class="btn p" href="#enquire">Enquire</a><button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
  </div>
 </header>
@@ -408,6 +413,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
    <details><summary>Can we record for PR and socials?</summary><p>Yes.</p></details>
    <details><summary>What does it cost?</summary><p>From ₹1,000 per person. The final price depends on the workshop you pick. Tell me about your team and I'll send you a quote.</p></details>
   </div>
+  <div class="nextws"><p>Want something smaller, just you and a few friends at my studio?</p><a class="btn s" href="#studio">See studio workshops</a></div>
  </div>
 </section>
 
@@ -934,7 +940,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.22);margin-top:40px;padding-
  <div class="wrap">
   <div class="grid">
    <span id="logoFoot"></span>
-   <ul><li><a href="#corporate">Corporate workshops</a></li><li><a href="#studio">Studio workshops</a></li><li><a href="#markets">Pop-up markets</a></li><li><a href="#collections">Collections</a></li><li><a href="#custom">Made to order</a></li><li><a href="#story">Our story</a></li></ul>
+   <ul><li><a href="#corporate">Corporate workshops</a></li><li><a href="#studio">Studio workshops</a></li><li><a href="#markets">Pop-up markets</a></li><li><a href="#collections">Hand-made collections</a></li><li><a href="#custom">Made to order</a></li><li><a href="#story">Our story</a></li></ul>
    <ul><li>gunjan@earthpottery.in</li><li>+91 73890 16805</li><li>@earthpotterystudio</li><li>Banashankari 6th Stage, Bangalore</li></ul>
   </div>
   <div class="base"><span>© Earth Pottery</span><span class="hw">Made with my hands and heart</span></div>
@@ -1308,9 +1314,7 @@ $('enqForm').addEventListener('input',e=>{if(e.target!==T&&ready.classList.conta
 sync();
 /* nav: workshops menu, current page marks */
 const dds=[...document.querySelectorAll('#mainnav .dd')];
-dds.forEach(dd=>{const b=dd.querySelector('.ddb');b.onclick=e=>{e.stopPropagation();const o=!dd.classList.contains('open');dds.forEach(x=>{x.classList.remove('open');x.querySelector('.ddb').setAttribute('aria-expanded',false)});dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
- dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dd.classList.remove('open');b.setAttribute('aria-expanded',false)}))});
-document.addEventListener('click',e=>{dds.forEach(dd=>{if(!dd.contains(e.target)){dd.classList.remove('open');dd.querySelector('.ddb').setAttribute('aria-expanded',false)}})});
+dds.forEach(dd=>dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dd.classList.add('shut');setTimeout(()=>dd.classList.remove('shut'),400)})));
 const VMAP={nature:'collections',sunset:'collections',aqua:'collections',custom:'collections',collections:'collections',gifting:'corporate','studio-sessions':'studio',makers:'markets'};
 const mark=()=>{const h=location.hash.slice(1);const cv=VMAP[h]||h||'home';
  dds.forEach(dd=>dd.querySelector('.ddb').classList.toggle('cur',dd.dataset.views.split(' ').includes(cv)));
@@ -1339,6 +1343,13 @@ const foot=document.querySelector('footer');if(foot&&'IntersectionObserver' in w
 #corporate .facts li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--primary);transform:translateY(-2px)}
 @media (max-width:820px){#corporate .sh{grid-template-columns:1fr}#corporate .facts{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){#corporate .facts{grid-template-columns:1fr}}
+</style>
+<style id="ddlinks">
+.nav nav a.ddb{text-decoration:none;display:inline-block}
+.nav nav .dd.shut .ddm{display:none!important}
+.nextws{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);padding-top:24px;border-top:1px solid var(--line)}
+.nextws p{margin:0;font-size:16px}
+@media (max-width:1100px){.nav nav .ddb{pointer-events:auto!important;cursor:pointer!important}}
 </style>
 </body>
 </html>
