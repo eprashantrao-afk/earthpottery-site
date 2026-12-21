@@ -56,7 +56,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 <header>
  <div class="wrap nav">
   <a href="#home" class="logo-row" id="logoTop" aria-label="Earth Pottery home"></a>
-  <nav id="mainnav" aria-label="Main"><a href="#story">Our story</a><div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddm">Workshops</button><div class="ddm" id="ddm"><a href="#corporate">Corporate workshops</a><a href="#studio">Studio workshops</a></div></div><a href="#markets">Pop-up markets</a><a href="#collections">Collections</a><a href="#custom">Made to order</a></nav>
+  <nav id="mainnav" aria-label="Main"><a href="#story">Our story</a><div class="dd" data-views="corporate studio linkedin nanonets"><button type="button" class="ddb" aria-expanded="false">Workshops</button><div class="ddm"><a href="#corporate">Corporate workshops</a><a href="#studio">Studio workshops</a></div></div><div class="dd" data-views="markets"><button type="button" class="ddb" aria-expanded="false">Pop-ups &amp; markets</button><div class="ddm"><a href="#markets">Corporate pop-ups</a><a href="#makers">Makers' markets</a></div></div><div class="dd" data-views="collections"><button type="button" class="ddb" aria-expanded="false">Collections</button><div class="ddm"><a href="#nature">The Nature Collection</a><a href="#sunset">The Sunset Collection</a><a href="#aqua">The Aqua Collection</a><a href="#custom">Made to order</a></div></div></nav>
   <div class="r"><a class="btn p" href="#enquire">Enquire</a><button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
  </div>
 </header>
@@ -249,7 +249,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
    <p class="long">Earth Pottery is my home-grown studio in Bangalore, where I turn the textures and colours of nature into pieces you use every day.</p>
    <p class="short">Earth Pottery is my little studio in Bangalore, where I make and paint pottery by hand and teach others to work with clay.</p>
    <blockquote>"I want to translate the feeling of the beautiful elements of nature into your hands and homes."</blockquote>
-   <div class="hacts" data-v="home"><a class="btn p blue" href="#collections">Explore pottery</a><a class="tlink" href="#offerings">Find a workshop</a></div>
+   <div class="hacts" data-v="home"><a class="btn p blue" href="#collections">See my collection</a><a class="tlink" href="#offerings">Find a workshop</a></div>
   </div>
  </div>
 </section>
@@ -346,7 +346,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
  <div class="wrap">
   <a class="back" href="#home">← Home</a>
   <div class="sh">
-   <div><h2 id="corpH">All work and no <em>clay?</em></h2></div>
+   <div><h2 id="corpH">All work and <em>no clay?</em></h2></div>
    <div class="scale" style="width:min(100%,400px)"><small>On a scale of cognitive engagement</small><div class="bar play"><span class="fill"></span><span class="knob" role="slider" tabindex="0" aria-label="Drag towards AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Handmade"></span></div><div class="ends"><b>Handmade</b><span>AI</span></div><p class="quip" aria-live="polite"></p></div>
   </div>
    <ul class="facts"><li>25 to 50 people a session</li><li>2 to 4 hours</li><li>No prior experience needed</li><li>At your office or a venue of your choice</li><li>From ₹1,000 per person</li><li>Pieces fired and delivered within 3 to 4 weeks</li></ul>
@@ -619,7 +619,7 @@ dialog.case::backdrop{background:rgba(20,16,12,.55)}
   </div>
   <div class="cta" style="margin-top:28px"><a class="btn p" href="#enquire" data-type="Office pop-up">Host a market</a></div>
   <div class="twigline" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path class="st" d="M0 14.0 Q49 15.8 97 18.0 Q145 14.1 192 10.0 Q256 11.3 319 13.4 Q378 10.8 436 12.9 Q484 13.9 531 10.5 Q596 14.0 661 12.1 Q725 14.1 788 15.0 Q851 13.2 913 11.5 Q969 10.3 1024 10.8 Q1067 14.3 1110 17.0 Q1155 16.0 1200 16.0"/><path class="br" d="M97 18.0 Q125 15.0 153 8.0 M130 12.0 L145 8.0 M192 10.0 Q173 12.7 154 18.9 M319 13.4 Q304 11.4 289 6.7 M301 9.4 L286 6.2 M436 12.9 Q408 15.0 379 19.7 M531 10.5 Q513 7.9 495 1.9 M510 5.4 L495 1.2 M661 12.1 Q639 9.1 616 2.2 M788 15.0 Q775 12.5 761 6.6 M772 10.0 L758 5.7 M1024 10.8 Q1047 13.8 1070 20.8 M1110 17.0 Q1085 19.7 1060 26.1 M1080 22.5 L1063 25.8"/><path class="lf" d="M153 8.0 q6 3 12 0 q-6 -3 -12 0z"/><path class="lf" d="M154 18.9 q-6 -3 -12 0 q6 3 12 0z"/><path class="lf" d="M289 6.7 q-6 3 -12 0 q6 -3 12 0z"/><path class="lf" d="M379 19.7 q-6 -3 -12 0 q6 3 12 0z"/><path class="lf" d="M616 2.2 q-6 3 -12 0 q6 -3 12 0z"/><path class="lf" d="M1070 20.8 q6 -3 12 0 q-6 3 -12 0z"/><path class="lf" d="M1060 26.1 q-6 -3 -12 0 q6 3 12 0z"/></svg></div>
-  <h3 class="secH">At makers' markets</h3>
+  <h3 class="secH" id="makers">At makers' markets</h3>
   <p class="mklead">You'll find my stall at some of Bangalore's loveliest makers' markets. Come say hi.</p>
   <div class="mknames"><span><img src="img/c_hh.png" alt="" width="34" height="37">A Hundred Hands</span><span><img src="img/c_mb.png" alt="" width="34" height="35">Maya Bazaar</span><span><img src="img/c_totalenv.svg" alt="" width="105" height="14" style="height:14px;width:auto">Learning to Fly</span></div>
   <div class="mkgal">
@@ -640,7 +640,7 @@ dialog.case::backdrop{background:rgba(20,16,12,.55)}
   </div>
   <p class="nudge"><span>Click to enter</span><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M3 6 C22 2 44 6 54 20 C59 27 59 33 57 39"/><path d="M49 32 C52 35 55 38 57 40 C59 36 61 33 64 30"/></svg></p>
   <div class="worlds" role="group" aria-label="Collections">
-   <button type="button" class="world" data-w="nature" style="--hb:#4A7358;background-image:url(col/cover4.jpg)"><svg class="hb" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M24 9 C120 5 262 11 377 7 C391 7 394 19 393 31 C395 82 390 128 394 171 C394 186 383 193 369 192 C258 196 142 189 27 193 C13 193 7 184 7 170 C5 121 10 72 6 27 C6 15 12 9 24 8 L35 4"/></svg><span><b>The Nature Collective</b><small>Being in nature</small></span></button>
+   <button type="button" class="world" data-w="nature" style="--hb:#4A7358;background-image:url(col/cover4.jpg)"><svg class="hb" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M24 9 C120 5 262 11 377 7 C391 7 394 19 393 31 C395 82 390 128 394 171 C394 186 383 193 369 192 C258 196 142 189 27 193 C13 193 7 184 7 170 C5 121 10 72 6 27 C6 15 12 9 24 8 L35 4"/></svg><span><b>The Nature Collection</b><small>Being in nature</small></span></button>
    <button type="button" class="world" data-w="sunset" style="--hb:#C96A2B;background-image:url(col/cover23.jpg)"><svg class="hb" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M22 7 C130 10 250 5 380 9 C392 10 394 21 392 33 C391 84 395 126 392 169 C391 185 382 192 368 193 C262 189 136 195 25 191 C12 191 6 182 8 168 C10 118 5 74 8 25 C9 13 14 7 26 8 M368 193 L379 197"/></svg><span><b>The Sunset Collection</b><small>Slow and at peace</small></span></button>
    <button type="button" class="world" data-w="aqua" style="--hb:#2F7F98;background-image:url(col/cover29.jpg)"><svg class="hb" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M26 8 C118 6 266 9 375 6 C390 6 395 18 392 30 C390 78 394 130 391 172 C390 187 381 194 367 191 C255 194 145 191 28 194 C14 194 8 185 9 171 C7 119 11 70 7 28 C7 16 13 8 26 9 M392 30 L397 22"/></svg><span><b>The Aqua Collection</b><small>Underwater calm</small></span></button>
    <button type="button" class="world custom" data-w="custom" style="--hb:#E0B24A"><svg class="hb" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M23 8 C125 4 258 10 378 8 C391 8 393 20 394 32 C392 80 393 132 393 170 C393 186 384 192 370 193 C260 191 140 194 24 192 C12 191 7 183 7 169 C8 120 6 72 7 26 C7 14 12 8 24 8 L30 2"/></svg><span><b>Made to order</b><small>Your memories, in clay.</small></span></button>
@@ -952,7 +952,7 @@ const part=(k,h,c,dot)=>{const s=document.createElement('span');s.className='lg'
 $('logoTop').append(part('icon',48,'#3E5B81','#E8A64C'),part('word',37,'#3E5B81'));
 
 const W={
- nature:{name:'The Nature Collective',k:'N',sig:'Our signature collection',tag:'Walk with us into the forest.',d:'Inspired by the feeling of being in nature, among meadows, daisies and blue skies.',cover:'col/cover4.jpg',p:[
+ nature:{name:'The Nature Collection',k:'N',sig:'Our signature collection',tag:'Walk with us into the forest.',d:'Inspired by the feeling of being in nature, among meadows, daisies and blue skies.',cover:'col/cover4.jpg',p:[
   ['p5','Mugs & cups','Meadow mug','For your daily chai or coffee.'],['p6','Mugs & cups','Sunrise peaks mug',''],['p7','Mugs & cups','Blue sky mug',''],['p8','Mugs & cups','Sunlit hills mug',''],['p9','Mugs & cups','Daisy field mug',''],['p10','Mugs & cups','Earth and sky mug',''],['p11','Mugs & cups','Blossom mug',''],['p12','Mugs & cups','Wildflower mug',''],['p13','Mugs & cups','Blue daisy mug',''],['p14','Mugs & cups','Blue leaf mug',''],['p15','Mugs & cups','Blush daisy mug',''],
   ['p16','Luminaries','Leafy luminary','To light up your space.'],['p17','Luminaries','Forest luminary','To light up your space.'],['p18','Luminaries','Blue cottage luminary','To light up your space.'],['p19','Luminaries','Woodland cottage luminary','To light up your space.'],
   ['p22','Bowls','Pasta bowl','For pasta, ramen and slow dinners.'],['p21','Planters & more','House wall piece','Hang it on your door.']]},
@@ -1024,7 +1024,7 @@ const show=v=>{document.querySelectorAll('[data-v]').forEach(el=>{el.hidden=!el.
  document.querySelectorAll('#mainnav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
  view=v};
 const route=first=>{const h=location.hash.slice(1);if(!lb.hidden)lbClose();let v,sub=null;
- if(W[h])v='collections';else if(VIEWS.includes(h))v=h;else if(!h||h==='top')v='home';else if(h==='gifting'){v='corporate';sub=h}else if(h==='studio-sessions'){v='studio';sub=h}else{v=view||'home';sub=h}
+ if(W[h])v='collections';else if(VIEWS.includes(h))v=h;else if(!h||h==='top')v='home';else if(h==='gifting'){v='corporate';sub=h}else if(h==='studio-sessions'){v='studio';sub=h}else if(h==='makers'){v='markets';sub=h}else{v=view||'home';sub=h}
  const changed=v!==view;show(v);
  if(W[h])setWorld(h,!first||true);
  else if(v==='collections'&&!active)setWorld('nature');
@@ -1307,13 +1307,14 @@ $('enqForm').addEventListener('submit',e=>{e.preventDefault();
 $('enqForm').addEventListener('input',e=>{if(e.target!==T&&ready.classList.contains('on'))build(false)});
 sync();
 /* nav: workshops menu, current page marks */
-const ddb=$('ddb'),dd=ddb&&ddb.parentNode;if(ddb){ddb.onclick=e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddb.setAttribute('aria-expanded',o)};
- document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded',false)}});
- dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dd.classList.remove('open');ddb.setAttribute('aria-expanded',false)}))}
-const mark=()=>{const h=location.hash;const w=document.querySelector('#mainnav a[href="#corporate"]').getAttribute('aria-current')==='page'||document.querySelector('#mainnav a[href="#studio"]').getAttribute('aria-current')==='page';
- if(ddb)ddb.classList.toggle('cur',w);
- const mo=document.querySelector('#mainnav a[href="#custom"]'),co=document.querySelector('#mainnav a[href="#collections"]');
- if(h==='#custom'){mo.setAttribute('aria-current','page');co.setAttribute('aria-current','false')}else mo.setAttribute('aria-current','false');
+const dds=[...document.querySelectorAll('#mainnav .dd')];
+dds.forEach(dd=>{const b=dd.querySelector('.ddb');b.onclick=e=>{e.stopPropagation();const o=!dd.classList.contains('open');dds.forEach(x=>{x.classList.remove('open');x.querySelector('.ddb').setAttribute('aria-expanded',false)});dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+ dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dd.classList.remove('open');b.setAttribute('aria-expanded',false)}))});
+document.addEventListener('click',e=>{dds.forEach(dd=>{if(!dd.contains(e.target)){dd.classList.remove('open');dd.querySelector('.ddb').setAttribute('aria-expanded',false)}})});
+const VMAP={nature:'collections',sunset:'collections',aqua:'collections',custom:'collections',collections:'collections',gifting:'corporate','studio-sessions':'studio',makers:'markets'};
+const mark=()=>{const h=location.hash.slice(1);const cv=VMAP[h]||h||'home';
+ dds.forEach(dd=>dd.querySelector('.ddb').classList.toggle('cur',dd.dataset.views.split(' ').includes(cv)));
+ document.querySelectorAll('#mainnav .ddm a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));
  document.body.dataset.view=(document.querySelector('.hacts')&&!document.querySelector('.hacts').hidden)?'home':'other'};
 addEventListener('hashchange',()=>setTimeout(mark,0));mark();
 /* offerings: dots on phones, arrows hide when all four fit */
@@ -1328,5 +1329,16 @@ document.addEventListener('focusout',e=>{if(e.target.matches('input,select,texta
 const foot=document.querySelector('footer');if(foot&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>{bar&&bar.classList.toggle('ft',x.isIntersecting);fb&&fb.classList.toggle('ft',x.isIntersecting)}),{threshold:0}).observe(foot);
 })();
 </script>
+<style id="corpsym">
+#corporate .sh{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+#corporate .sh .scale{width:100%!important;max-width:none;justify-self:stretch}
+#corpH em{font-family:'Mali',cursive;font-style:normal;font-size:.9em}
+#corporate .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(24px,5vw,72px);margin:28px 0 32px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#corporate .facts li{white-space:normal;display:flex;gap:10px;align-items:baseline}
+#corporate .facts li:after{display:none}
+#corporate .facts li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--primary);transform:translateY(-2px)}
+@media (max-width:820px){#corporate .sh{grid-template-columns:1fr}#corporate .facts{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){#corporate .facts{grid-template-columns:1fr}}
+</style>
 </body>
 </html>
