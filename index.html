@@ -1019,7 +1019,7 @@ const theme=(k,save)=>{const t=THEMES[k],R=document.documentElement.style;Object
  if(save){base=k;try{localStorage.setItem('ep_pal',k)}catch(e){}}};
 const ANN=$('annText').innerHTML;
 let inColl=false;
-const applyTheme=()=>{const w=active&&inColl?active:null;
+const applyTheme=()=>{const w=active&&inColl?active:null;if(w!==window.__fxW){window.__fxW=w;if(w&&window.epFx)window.epFx(w)}
  if(w){theme(W[w].k==='D'?base:W[w].k);$('annText').innerHTML=(W[w].tag?esc(W[w].tag)+' ':'')+"You're in "+esc(W[w].name)+'. <button type="button" id="backEarth">Back to Earth</button>'}
  else{theme(base);$('annText').innerHTML=ANN}};
 const setWorld=(w,scroll)=>{active=w;if(w)curW=w;curT='All';all=false;renderWorld();
@@ -1521,5 +1521,47 @@ addEventListener('hashchange',upd);upd();
 #corporate .ctx>*{margin:0!important}
 #corporate .clogos{width:100%;padding-top:24px;margin-top:10px!important;border-top:1px solid var(--line)}
 </style>
+<style id="themefx">
+@property --ground{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --surface{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --glaze{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --fill{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --primary{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --primaryHover{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --deep{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --ink{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --line{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --seam{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --footBg{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --footInk{syntax:'<color>';inherits:true;initial-value:transparent}
+html{transition:--ground 1.1s ease,--surface 1.1s ease,--glaze 1.1s ease,--fill 1.1s ease,--primary 1.1s ease,--primaryHover 1.1s ease,--deep 1.1s ease,--ink 1.1s ease,--line 1.1s ease,--seam 1.1s ease,--footBg 1.1s ease,--footInk 1.1s ease}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+#fx .wash{position:absolute;inset:0;opacity:0;animation:fxWash 2.6s ease forwards}
+@keyframes fxWash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+#fx .sun{position:absolute;right:-8vmin;top:18vh;width:44vmin;height:44vmin;border-radius:50%;background:radial-gradient(circle,#FFE3A1 0%,#F6B66B 45%,rgba(242,140,90,.55) 62%,rgba(242,140,90,0) 72%);animation:fxSet 3s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes fxSet{0%{transform:translate(-28vw,-8vh) scale(.9);opacity:0}18%{opacity:1}100%{transform:translate(6vw,85vh) scale(1.08);opacity:.15}}
+#fx .leaf{position:absolute;top:-8vh;width:26px;height:26px;animation:fxFall 2.8s ease-in forwards}
+@keyframes fxFall{0%{transform:translate(0,0) rotate(0deg);opacity:0}12%{opacity:.95}100%{transform:translate(var(--dx),115vh) rotate(var(--rot));opacity:.2}}
+#fx .bub{position:absolute;bottom:-6vh;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(170,215,225,.25) 60%);animation:fxRise 2.8s ease-out forwards}
+@keyframes fxRise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-115vh);opacity:0}}
+#fx .ring{position:absolute;left:50%;top:50%;width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;border:2px solid rgba(110,170,190,.5);animation:fxRing 2.2s ease-out forwards}
+@keyframes fxRing{0%{transform:scale(.2);opacity:.9}100%{transform:scale(6);opacity:0}}
+@media (prefers-reduced-motion:reduce){html{transition:none}#fx{display:none}}
+</style>
+<script>(()=>{
+const R=matchMedia('(prefers-reduced-motion: reduce)');
+window.epFx=w=>{if(R.matches)return;const o=document.getElementById('fx');if(o)o.remove();const d=document.createElement('div');d.id='fx';document.body.appendChild(d);
+ const add=(c,st)=>{const e=document.createElement('div');e.className=c;if(st)e.setAttribute('style',st);d.appendChild(e);return e};
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ if(w==='sunset'){add('wash','background:linear-gradient(to top,rgba(242,140,90,.32),rgba(255,214,150,.12) 55%,transparent)');add('sun')}
+ else if(w==='nature'){add('wash','background:radial-gradient(ellipse at 50% 0%,rgba(150,185,120,.28),transparent 70%)');
+  const cols=['#6F8F4E','#8DAA62','#A9BF7A','#5E7D45'];
+  for(let i=0;i<11;i++){const l=add('leaf','left:'+rnd(2,96)+'vw;animation-delay:'+rnd(0,.9)+'s;--dx:'+rnd(-14,14)+'vw;--rot:'+rnd(-260,260)+'deg;width:'+rnd(18,32)+'px;height:'+rnd(18,32)+'px');
+   l.innerHTML='<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M4 20C4 10 11 4 21 3c-1 10-7 17-17 17Z" fill="'+cols[i%4]+'"/><path d="M5 19 16 8" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>'}}
+ else if(w==='aqua'){add('wash','background:linear-gradient(to top,rgba(120,185,205,.3),transparent 70%)');add('ring');add('ring','animation-delay:.35s');
+  for(let i=0;i<14;i++){const z=rnd(10,34);add('bub','left:'+rnd(3,95)+'vw;width:'+z+'px;height:'+z+'px;animation-delay:'+rnd(0,1)+'s;--dx:'+rnd(-6,6)+'vw')}}
+ else{add('wash','background:radial-gradient(ellipse at 50% 100%,rgba(169,84,47,.22),transparent 70%)')}
+ setTimeout(()=>d.remove(),4000)};
+})();</script>
 </body>
 </html>
