@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Mali:wght@400&family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--ground:#FBF8F1;--surface:#F4EDE1;--glaze:#A5C8D1;--fill:#E8A64C;--primary:#A9542F;--primaryHover:#924626;--deep:#3E5B81;--ink:#33291F;--line:#EBE2D4;--lacquer:#241D17;--lacquerInk:#F3EADB;--seam:#E0B24A;--footBg:#3E5B81;--footInk:#F8F1E7;--headerBg:rgba(251,248,241,.94);--hand:'Gowun Batang',Georgia,serif;--sans:'Quicksand',Arial,sans-serif;--gut:clamp(18px,5vw,56px)}
+:root{color-scheme:light;--ground:#FAFAF8;--surface:#F3F2EF;--glaze:#A5C8D1;--fill:#E8A64C;--primary:#A9542F;--primaryHover:#924626;--deep:#3E5B81;--ink:#33291F;--line:#E4E2DD;--lacquer:#241D17;--lacquerInk:#F3EADB;--seam:#E0B24A;--footBg:#3E5B81;--footInk:#F8F1E7;--headerBg:rgba(250,250,248,.95);--hand:'Gowun Batang',Georgia,serif;--sans:'Quicksand',Arial,sans-serif;--gut:clamp(18px,5vw,56px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--ground);color:var(--ink);font:500 15px/1.6 var(--sans);overflow-x:clip;transition:background-color .5s,color .5s}
@@ -986,7 +986,7 @@ const THEMES={
  A:{note:'A · Fired Clay · Wada 263',v:{ground:'#F7F0E6',surface:'#EFE2D0',glaze:'#B5DECC',fill:'#EEB480',primary:'#A94F2B',primaryHover:'#8F3F1F',deep:'#7E3B22',ink:'#3A2A20',line:'#E2D2BE',seam:'#E0B24A',footBg:'#7E3B22',footInk:'#F7F0E6',headerBg:'rgba(247,240,230,.94)'}},
  B:{note:'B · Pastel Terracotta · Wada 121',v:{ground:'#FBF5EE',surface:'#F1E6D8',glaze:'#D9DDC8',fill:'#D8A37B',primary:'#7C4226',primaryHover:'#66361F',deep:'#555832',ink:'#4A382E',line:'#E6D7C6',seam:'#E3B65A',footBg:'#555832',footInk:'#FBF5EE',headerBg:'rgba(251,245,238,.94)'}},
  C:{note:'C · Hampi Dusk · Wada 249 + 275',v:{ground:'#F4ECDF',surface:'#ECDAC6',glaze:'#C9D6D4',fill:'#D6B43E',primary:'#A5452A',primaryHover:'#8A3922',deep:'#547076',ink:'#4A3239',line:'#E3D3C0',seam:'#E0B24A',footBg:'#4A3239',footInk:'#F4ECDF',headerBg:'rgba(244,236,223,.94)'}},
- D:{note:'D · Clay and Glaze · Wada 167 + 152',v:{ground:'#FBF8F1',surface:'#F4EDE1',glaze:'#A5C8D1',fill:'#E8A64C',primary:'#A9542F',primaryHover:'#924626',deep:'#3E5B81',ink:'#33291F',line:'#EBE2D4',seam:'#E0B24A',footBg:'#3E5B81',footInk:'#F8F1E7',headerBg:'rgba(251,248,241,.94)'}},
+ D:{note:'D · Clay and Glaze · Wada 167 + 152',v:{ground:'#FAFAF8',surface:'#F3F2EF',glaze:'#A5C8D1',fill:'#E8A64C',primary:'#A9542F',primaryHover:'#924626',deep:'#3E5B81',ink:'#33291F',line:'#E4E2DD',seam:'#E0B24A',footBg:'#3E5B81',footInk:'#F8F1E7',headerBg:'rgba(250,250,248,.95)'}},
  N:{note:'Nature Collective · Wada 202',v:{ground:'#F3F5EE',surface:'#E2EBDC',glaze:'#B5DECC',fill:'#96D1AA',primary:'#4A7358',primaryHover:'#3B5F47',deep:'#35553F',ink:'#25332A',line:'#D9E2D1',seam:'#E0B24A',footBg:'#35553F',footInk:'#F3F5EE',headerBg:'rgba(243,245,238,.94)'}},
  S:{note:'Sunset Collection · Wada 222',v:{ground:'#FBF2E4',surface:'#F6E2C2',glaze:'#F6D28C',fill:'#F99D1B',primary:'#A84B1A',primaryHover:'#8C3D14',deep:'#7A3524',ink:'#3A2219',line:'#EEDCC0',seam:'#F2B84B',footBg:'#7A3524',footInk:'#FBF2E4',headerBg:'rgba(251,242,228,.94)'}},
  Q:{note:'Aqua Collection · Wada 140',v:{ground:'#EFF6F5',surface:'#DAECEB',glaze:'#A7D4E4',fill:'#F3A257',primary:'#006A86',primaryHover:'#00566D',deep:'#0E4F64',ink:'#163038',line:'#D3E4E3',seam:'#F3A257',footBg:'#0E4F64',footInk:'#EFF6F5',headerBg:'rgba(239,246,245,.94)'}}};
@@ -1381,7 +1381,7 @@ body[data-view="about"] .findme{padding-top:clamp(48px,6vw,80px)}
 /* logo badge, left */
 .nav{position:relative;min-height:70px}
 #logoTop{position:relative;align-self:start;z-index:4;width:144px;height:148px;margin-bottom:-78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-top:4px}
-#logoTop:before{content:"";position:absolute;z-index:-1;left:0;top:-2px;width:144px;height:144px;border-radius:50%;background:#FBF8F1;border:1px solid var(--line);clip-path:inset(71px -2px -2px -2px)}
+#logoTop:before{content:"";position:absolute;z-index:-1;left:0;top:-2px;width:144px;height:144px;border-radius:50%;background:var(--ground);border:1px solid var(--line);clip-path:inset(71px -2px -2px -2px)}
 @media (min-width:1101px){.nav nav .nl,.nav nav .nr{display:contents}}
 @media (max-width:1100px){
  .nav nav .nl,.nav nav .nr{display:contents}
