@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
 @media (max-width:1100px){.nav{grid-template-columns:1fr auto}.nav nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;gap:0;padding-bottom:12px}.nav nav.open{display:flex}.nav nav a{font-size:15.8px;padding:11px 0;border-bottom:1px solid var(--line)}.menu{display:inline-flex}}
 </style>
 <a class="skip" href="#main-content">Skip to content</a>
-<div class="announce"><span id="annText"><span class="ann-l">Booking team workshops and festive gifting for 2027</span><span class="ann-s">Now booking 2027 workshops</span> · <a href="#enquire">Plan yours</a></span></div>
+<div class="announce"><span id="annText"><span class="ann-l">Booking team workshops and festive gifting for 2027</span><span class="ann-s">Now booking 2027 workshops</span> · <a href="#enquire" data-type="Corporate workshop">Book a 2027 workshop</a></span></div>
 <header>
  <div class="wrap nav">
   <a href="#home" class="logo-row" id="logoTop" aria-label="Earth Pottery home"></a>
@@ -293,7 +293,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
     <h3>Ready to get your team's hands muddy?</h3>
     <p>Fully guided, no experience needed. Everyone leaves with something they made.</p>
     <p class="price">From <b>₹1,000</b> per person</p>
-    <a class="btn p" href="#corporate">Corporate workshops</a>
+    <a class="btn p" href="#corporate">Plan a team workshop</a>
     <div class="also2">Also: <a href="#markets">Pop-up markets at your office</a> · <a href="#gifting">Gifting and bulk orders</a></div>
    </div>
   </article>
@@ -303,7 +303,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
     <h3>Walk a forest. Make <em>pottery.</em></h3>
     <p>Walk a forest, make pottery, slow down time.</p>
     <p class="price"><b>₹2,000</b> per person</p>
-    <a class="btn p" href="#studio">The Forest &amp; Clay Experience</a>
+    <a class="btn p" href="#studio">Book a forest session</a>
     <div class="also2">Also: <a href="#studio-sessions">Studio and themed workshops</a></div>
    </div>
   </article>
@@ -313,7 +313,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
     <h3>Take a little nature <em>home</em></h3>
     <p class="nta">No two alike.</p>
     <p>Small-batch hand-made pottery, inspired by nature. Some look like meadows, some like sunsets, some like the sea.</p>
-    <a class="btn p" href="#collections">See the collections</a>
+    <a class="btn p" href="#collections">See the pieces</a>
     <div class="findat"><small>Find my pieces at</small><img src="img/c_hh.png" alt="A Hundred Hands" width="51" height="56" loading="lazy" decoding="async"><img src="img/c_mb.png" alt="Maya Bazaar" width="51" height="52" loading="lazy" decoding="async"></div>
    </div>
   </article>
@@ -323,7 +323,7 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
     <h3>Made to order</h3>
     <p class="nta">Your memories, in clay.</p>
     <p>Tell me about a person, a pet or a moment. I'll turn it into something you can hold in your hands every day.</p>
-    <a class="btn p" href="#custom">Explore made-to-order pieces</a>
+    <a class="btn p" href="#custom">Get a custom piece made</a>
    </div>
   </article>
   </div>
@@ -673,7 +673,7 @@ dialog.case::backdrop{background:rgba(20,16,12,.55)}
   <div id="world" aria-live="polite"></div>
   <div class="first">
    <p>Want first dibs when these go live?</p>
-   <form id="firstForm" novalidate><input id="firstWa" type="tel" inputmode="tel" placeholder="Your WhatsApp number" autocomplete="tel" aria-label="Your WhatsApp number"><button class="btn p" type="submit">Get first look</button><span class="msg" id="firstMsg" role="status"></span></form>
+   <form id="firstForm" novalidate><input id="firstWa" type="tel" inputmode="tel" placeholder="Your WhatsApp number" autocomplete="tel" aria-label="Your WhatsApp number"><button class="btn p" type="submit">Tell me when orders open</button><span class="msg" id="firstMsg" role="status"></span></form>
   </div>
  </div>
 </section>
@@ -720,7 +720,7 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;
    <label data-for="mo" class="full">What would you like made?<input id="fWhat" name="what" placeholder="A person, a pet, a moment"></label>
    <label data-for="cw sw op cg mo se"><span id="fWhenL">Preferred date</span><input id="fWhen" name="when" placeholder="A rough date or month"></label>
    <label class="full">Anything else<textarea id="fMsg" name="message" placeholder="Anything you'd like me to know"></textarea></label>
-   <div class="full row"><button class="btn p" type="submit">Prepare my message</button><span class="err" id="fErr" role="status"></span></div>
+   <div class="full row"><button class="btn p" type="submit">Continue to WhatsApp</button><span class="err" id="fErr" role="status"></span></div>
    <div class="ready" id="ready" aria-live="polite">
     <b>Your message is ready. Send it my way:</b>
     <pre id="readyText"></pre>
@@ -1131,7 +1131,7 @@ $('firstForm').addEventListener('submit',e=>{e.preventDefault();const n=$('first
  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--headerBg);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s}
  .mbar .btn{flex:1;justify-content:center;min-height:48px;gap:8px}
  .mbar.hide{transform:translateY(110%)}
- body{padding-bottom:76px}
+ body{padding-bottom:0}
 }
 .btn.wa{background:#2E7D4F;color:#fff;border-color:#2E7D4F}
 </style>
