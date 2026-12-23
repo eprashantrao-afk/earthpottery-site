@@ -1014,7 +1014,7 @@ const theme=(k,save)=>{const t=THEMES[k],R=document.documentElement.style;Object
 const ANN=$('annText').innerHTML;
 let inColl=false;
 const applyTheme=()=>{const w=active&&inColl?active:null;if(w!==window.__fxW){window.__fxW=w;if(w&&window.epFx)window.epFx(w)}
- if(w){theme(W[w].k==='D'?base:W[w].k);$('annText').innerHTML=(W[w].tag?esc(W[w].tag)+' ':'')+"You're in "+esc(W[w].name)+'. <button type="button" id="backEarth">Back to Earth</button>'}
+ if(w){theme(W[w].k==='D'?base:W[w].k);$('annText').innerHTML=(W[w].tag?esc(W[w].tag)+' ':'')+"You're in "+esc(W[w].name)+'. <a href="#enquire" class="annCta" data-type="'+(w==='custom'?'Made to order':'Individual pottery enquiry')+'" data-note="'+(w==='custom'?'':esc(W[w].name))+'">Get in touch</a>'}
  else{theme(base);$('annText').innerHTML=ANN}};
 const setWorld=(w,scroll)=>{active=w;if(w)curW=w;curT='All';all=false;renderWorld();
  if(w){if(location.hash.slice(1)!==w)history.replaceState(null,'','#'+w)}else if(W[location.hash.slice(1)])history.replaceState(null,'',location.pathname+location.search);
@@ -1485,14 +1485,14 @@ addEventListener('hashchange',upd);upd();
 .btn.hcol:hover{background:#D7E1EE}
 @media (max-width:700px){#story .lead{margin:40px 0 40px!important}#story .hacts{gap:10px;margin-bottom:36px!important}#story .hacts .btn{flex:1 1 0;justify-content:center;padding-left:10px;padding-right:10px}#story .hacts .hwa{flex:1 1 100%}}
 @media (hover:hover){
- .chs .ch{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,background-color .5s}
- .chs .ch img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
- .chs .ch:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(51,41,31,.14)}
- .chs .ch:hover img{transform:scale(1.06)}
+ .chs .ch{transition:transform .8s cubic-bezier(.25,.6,.3,1),box-shadow .8s ease,background-color .5s}
+ .chs .ch img{transition:transform 1.4s cubic-bezier(.25,.6,.3,1)}
+ .chs .ch:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(51,41,31,.08)}
+ .chs .ch:hover img{transform:scale(1.025)}
  .chs .ch h3{transition:color .3s}
  .chs .ch:hover h3{color:var(--primary)}
- .chs .ch .btn{transition:transform .3s,background-color .3s}
- .chs .ch:hover .btn{transform:translateX(4px)}
+ .chs .ch .btn{transition:transform .6s ease,background-color .4s}
+ .chs .ch:hover .btn{transform:translateX(2px)}
 }
 @media (prefers-reduced-motion:reduce){.chs .ch,.chs .ch img,.chs .ch .btn{transition:none!important;transform:none!important}}
 </style>
