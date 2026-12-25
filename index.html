@@ -71,6 +71,10 @@ section{padding:clamp(48px,7vw,88px) 0}
 .crt img{height:clamp(170px,20vw,260px);width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;flex:none}
 @keyframes crun{to{transform:translateX(calc(-50% - 6px))}}
 @media(prefers-reduced-motion:reduce){.crt{animation:none}.crun{overflow-x:auto}}
+#corpTop .hl{color:#A6522E}
+#corporate .scaleRow{margin:48px 0 0;padding:28px 32px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface)}
+#corporate .scaleRow .scale small{font-size:14px}
+#corporate .scaleRow .scale{max-width:none!important;width:100%!important;margin:0}
 </style>
 </head>
 <body>
@@ -383,10 +387,10 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
   <div class="ctop">
    <figure class="cimg"><img src="img/li_wide.jpg" alt="Gunjan leading a clay workshop for a room of LinkedIn employees" width="1100" height="825" fetchpriority="high"></figure>
    <div class="ctx">
-    <h1 id="corpTop">Get your teams' hands muddy, with a premium clay &amp; play experience</h1>
+    <h1 id="corpTop">Get your teams' hands muddy, with a premium <span class="hl">clay &amp; play experience</span></h1>
     <ul class="chips"><li>25 to 100+ people</li><li>2 to 4 hours</li><li>No experience needed</li></ul>
     <div class="tiers"><div><b>₹2,500</b><span>per person</span><small>25 to 50 people</small></div><div><b>₹2,000</b><span>per person</span><small>50 to 100 people</small></div><div><b>₹1,500</b><span>per person</span><small>100+ people</small></div></div>
-    <p class="tiernote">Custom format or a different team size? <a href="#enquire" data-type="Corporate workshop">Let's talk.</a></p>
+    <p class="tiernote">Custom formats and other team sizes on request.</p>
     <div class="cbtns"><a class="btn p big" href="#enquire" data-type="Corporate workshop">Plan a team workshop</a><a class="tlink wa-t" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%27d%20like%20to%20plan%20a%20team%20workshop%20for%20about%20__%20people." target="_blank" rel="noopener">or chat on WhatsApp</a></div>
     <div class="clogos" aria-label="Teams I've worked with"><img src="img/c_linkedin.png" alt="LinkedIn" height="22" loading="lazy"><img src="img/c_nanonets.png" alt="Nanonets" height="20" loading="lazy"><img src="img/c_unity.png" alt="Unity" height="22" loading="lazy"><img src="img/c_zinnov.png" alt="Zinnov" height="22" loading="lazy"><img src="img/c_aurigo.png" alt="Aurigo" height="22" loading="lazy"></div>
    </div>
@@ -397,7 +401,6 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
   </div>
   <div class="sh">
    <div><h2 id="corpH">All work and <em>no clay?</em></h2><p class="corpSub" id="hdH">The impact hand-making has on you</p></div>
-   <div class="scale" style="width:min(100%,400px)"><small>On a scale of cognitive engagement</small><div class="bar play"><span class="fill"></span><span class="knob" role="slider" tabindex="0" aria-label="Drag towards AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Handmade"></span></div><div class="ends"><b>Handmade</b><span>AI</span></div><p class="quip" aria-live="polite"></p></div>
   </div>
 
 <div class="hands in"  aria-labelledby="hdH">
@@ -433,9 +436,10 @@ header{position:sticky;top:0;z-index:20;background:var(--headerBg);backdrop-filt
    <img src="col/p16.jpg" alt="A hand-painted leafy luminary" loading="lazy">
    <div><h3>Gifting and bulk orders</h3><p>Diyas, mugs and mementos for festivals, milestones and clients. Select bulk orders for restaurants and architects too.</p><a class="btn s" href="#enquire" data-type="Corporate gifting">Ask about gifting</a></div>
   </div>
+  <div class="scaleRow"><div class="scale"><small>On a scale of cognitive engagement</small><div class="bar play"><span class="fill"></span><span class="knob" role="slider" tabindex="0" aria-label="Drag towards AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Handmade"></span></div><div class="ends"><b>Handmade</b><span>AI</span></div><p class="quip" aria-live="polite"></p></div></div>
   <div class="twigline" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path class="st" d="M0 14.3 Q44 15.3 87 14.6 Q126 18.7 164 17.4 Q214 19.5 264 17.5 Q303 16.1 342 17.8 Q392 15.3 442 16.6 Q485 13.2 528 10.3 Q587 13.6 646 13.1 Q705 14.1 764 11.3 Q819 10.2 875 14.6 Q927 17.6 978 16.9 Q1039 14.9 1100 10.5 Q1140 15.7 1180 16.4 Q1190 15.1 1200 13.4"/><path class="br" d="M164 17.4 Q151 15.7 138 11.6 M342 17.8 Q322 15.4 302 9.7 M318 13.0 L305 8.5 M528 10.3 Q544 12.8 560 18.7 M646 13.1 Q675 10.9 705 5.9 M681 8.8 L698 3.9 M764 11.3 Q745 13.4 727 18.3 M742 15.5 L730 19.5 M978 16.9 Q958 19.7 937 26.3 M1100 10.5 Q1128 13.0 1156 18.9 M1134 15.5 L1148 18.6"/><path class="lf" d="M560 18.7 q6 -3 12 0 q-6 3 -12 0z"/><path class="lf" d="M727 18.3 q-6 -3 -12 0 q6 3 12 0z"/><path class="lf" d="M937 26.3 q-6 -3 -12 0 q6 3 12 0z"/><path class="lf" d="M1156 18.9 q6 -3 12 0 q-6 3 -12 0z"/></svg></div>
   <div class="faq">
-   <h3>Good to know</h3>
+   <h3>FAQs</h3>
    <details><summary>Does my team need any experience?</summary><p>None at all. I guide every step.</p></details>
    <details><summary>Will my team really enjoy something indoors?</summary><p>Shiffana at Nanonets wondered the same. Her team loved it. When the experience is good, nobody minds where it happens.</p></details>
    <details><summary>How big a team can you take?</summary><p>25 to 50 people a session. For bigger teams I run batches, like the two at LinkedIn.</p></details>
