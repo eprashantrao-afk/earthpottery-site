@@ -1630,5 +1630,6 @@ window.epFx=w=>{if(R.matches||!G[w])return;const o=document.getElementById('fx')
 #storyH .amp{font-family:var(--sans);font-style:normal;font-weight:400;font-size:.85em;color:#A6522E;letter-spacing:0}
 #story .lead{line-height:1.6!important;color:#3E3530}
 </style>
+<script id="logofix">(function(){var l=document.getElementById('logoTop');if(!l)return;l.addEventListener('click',function(e){var n=document.getElementById('mainnav');if(n&&n.classList.contains('open')){n.classList.remove('open');var b=document.getElementById('menuBtn');if(b)b.setAttribute('aria-expanded','false');document.body.classList.remove('navopen')}var h=location.hash;if(h===''||h==='#'||h==='#home'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}})})();</script>
 </body>
 </html>
