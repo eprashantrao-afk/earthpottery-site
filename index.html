@@ -72,6 +72,8 @@ section{padding:clamp(48px,7vw,88px) 0}
 @keyframes crun{to{transform:translateX(calc(-50% - 6px))}}
 @media(prefers-reduced-motion:reduce){.crt{animation:none}.crun{overflow-x:auto}}
 #corpTop .hl{color:#A6522E}
+.sbtns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sbtns .btn{margin:0}
+@media(max-width:700px){.sbtns{flex-direction:column;align-items:stretch}.sbtns .btn{width:100%;justify-content:center;text-align:center}}
 .cgal.cgal4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.cgal.cgal4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cgal.cgal4 img{border-radius:14px}}
 #corporate .cstrip{width:100vw;margin:48px 0 32px calc(50% - 50vw);border-block:1px solid var(--line)}
@@ -530,7 +532,7 @@ dialog.case::backdrop{background:rgba(20,16,12,.55)}
    <div>
     <p class="tag">Walk a forest. Make pottery. Slow down time.</p>
     <div class="sfacts"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg>Only 5 people</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 to 4 hours</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14z"/><path d="M5 19l8-8"/></svg>All materials included</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M8 5h2.5a4 4 0 0 1 0 8H8l7 6"/></svg>₹2,000 per person onwards (batch of 5)</span></div>
-    <a class="btn p" href="https://luma.com/calendar/cal-N6dxXKdQEaOw8KP" target="_blank" rel="noopener">See upcoming dates</a><a class="btn s" href="#enquire" data-type="Studio workshop" data-note="Forest and Clay">Ask a question</a>
+    <div class="sbtns"><a class="btn p" href="https://luma.com/calendar/cal-N6dxXKdQEaOw8KP" target="_blank" rel="noopener">See upcoming dates</a><a class="btn s" href="#enquire" data-type="Studio workshop" data-note="Forest and Clay">Ask a question</a></div>
    </div>
   </div>
   <div class="twigline" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path class="st" d="M0 13.0 Q37 13.4 73 14.5 Q123 14.2 172 11.1 Q209 14.6 246 18.0 Q304 15.9 362 13.7 Q402 16.4 442 13.1 Q499 9.8 555 11.7 Q612 9.2 669 12.3 Q734 14.8 798 15.8 Q843 15.2 888 14.8 Q941 15.7 994 17.0 Q1042 13.8 1090 13.0 Q1127 14.8 1165 11.5 Q1182 14.0 1200 17.4"/><path class="br" d="M73 14.5 Q102 16.7 131 21.9 M108 18.9 L124 22.0 M172 11.1 Q147 8.7 122 3.1 M142 6.3 L129 1.9 M669 12.3 Q692 14.2 715 18.8 M697 16.2 L708 20.8 M798 15.8 Q784 13.3 770 7.5 M1165 11.5 Q1180 13.3 1195 17.5"/><path class="lf" d="M131 21.9 q6 -3 12 0 q-6 3 -12 0z"/><path class="lf" d="M715 18.8 q6 -3 12 0 q-6 3 -12 0z"/><path class="lf" d="M1195 17.5 q6 -3 12 0 q-6 3 -12 0z"/></svg></div>
