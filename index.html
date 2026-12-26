@@ -1010,7 +1010,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.22);margin-top:40px;padding-
 .pal button[aria-pressed=true]{background:#3A2A20;color:#fff}
 .pal small{display:block;font-size:11.5px;font-weight:600;padding:2px 2px 4px;opacity:.8}
 </style>
-<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer"><button type="button" class="lbx" id="lbX" aria-label="Close">×</button><button type="button" class="lbn lbp" id="lbP" aria-label="Previous photo">‹</button><figure><img id="lbImg" alt="" loading="lazy" decoding="async"><figcaption id="lbCap"></figcaption></figure><button type="button" class="lbn" id="lbN" aria-label="Next photo">›</button></div>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer"><button type="button" class="lbx" id="lbX" aria-label="Close">×</button><button type="button" class="lbn lbp" id="lbP" aria-label="Previous photo">‹</button><figure><img id="lbImg" alt="" loading="lazy" decoding="async"><figcaption id="lbCap" hidden></figcaption></figure><button type="button" class="lbn" id="lbN" aria-label="Next photo">›</button></div>
 <a class="btn wa wafab" id="wafab" aria-label="Message me on WhatsApp" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></svg><span class="wl">Message me on WhatsApp</span></a>
 <nav class="mbar" id="mbar" aria-label="Quick contact"><a class="btn wa" href="https://wa.me/917389016805?text=Hi%20Gunjan%2C%20I%20found%20you%20on%20earthpottery.in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></svg>WhatsApp me</a><a class="btn p" id="enqBar" href="#enquire">Enquire</a></nav>
 <footer>
@@ -1096,7 +1096,7 @@ $('openCase').onclick=openCase;
 document.querySelectorAll('[data-case]').forEach(b=>b.onclick=openCase);
 document.querySelectorAll('[data-nano]').forEach(b=>b.onclick=openNano);
 const lb=$('lb'),lbImg=$('lbImg'),lbCap=$('lbCap');let lbSet=[],lbI=0;
-const lbShow=()=>{const g=lbSet[lbI];lbImg.src=g.dataset.full||g.src;lbImg.alt=g.alt;lbCap.textContent=g.alt};
+const lbShow=()=>{const g=lbSet[lbI];lbImg.src=g.dataset.full||g.src;lbImg.alt=g.alt;lbCap.textContent=''};
 document.querySelectorAll('.cgal img,.chero img').forEach(im=>im.addEventListener('click',()=>{lbSet=[...im.closest('.casepage').querySelectorAll('.chero img,.cgal img')];lbI=lbSet.indexOf(im);lbShow();lb.hidden=false;document.body.style.overflow='hidden'}));
 const lbClose=()=>{lb.hidden=true;document.body.style.overflow=''};
 $('lbX').onclick=lbClose;$('lbP').onclick=()=>{lbI=(lbI-1+lbSet.length)%lbSet.length;lbShow()};$('lbN').onclick=()=>{lbI=(lbI+1)%lbSet.length;lbShow()};
