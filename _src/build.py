@@ -15,7 +15,7 @@ PAGES = {
   "Gunjan Virwani's pottery studio in Bengaluru (Bangalore). Hand-painted, nature-inspired pieces, team building clay workshops and small pottery classes. From ₹1,500 per person.",
   'og-card.jpg', 'Earth Pottery logo with the line Handmade pottery and clay workshops, Bengaluru, India'),
  'teams': ('corporate', 'Team Building Pottery Workshops, Bangalore | Earth Pottery',
-  'Guided clay workshops at your office in Bangalore, for 25 to 100+ people. 2 to 4 hours, no experience needed. From ₹1,500 per person, and everyone keeps a piece.',
+  'Guided clay workshops at your office in Bangalore, for 10 to 100+ people. 2 to 4 hours, no experience needed. From ₹1,500 per person, and everyone keeps a piece.',
   'og-teams.jpg', 'Gunjan leading a clay workshop for a room of LinkedIn employees'),
  'studio-workshops': ('studio', 'Forest & Clay Pottery Workshop, Bangalore | Earth Pottery',
   "A slow walk in Turahalli forest, then pottery at Gunjan's studio in Bangalore. Only 5 people, 3 to 4 hours, all materials included. ₹2,000 per person onwards.",
