@@ -938,3 +938,8 @@ section.inner{padding-top:92px!important}
 /* separate pages */
 @view-transition{navigation:auto}
 #studioH em,#mkH em,#collH em,.ctitle em{color:inherit}
+/* home intro: three short paragraphs */
+#story .lead .ln{display:block;font-family:inherit}
+#story .lead .ln+.ln{margin-top:14px}
+@media(min-width:701px){#story .lead{margin:36px 0 36px!important}}
+@media(max-width:700px){#story .lead .ln+.ln{margin-top:10px}}
