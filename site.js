@@ -199,7 +199,7 @@ const foot=document.querySelector('footer');if(foot&&'IntersectionObserver' in w
 (()=>{const h=document.getElementById('story');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>document.body.classList.toggle('herov',e.isIntersecting&&!h.hidden),{threshold:.25}).observe(h);addEventListener('hashchange',()=>setTimeout(()=>{if(h.hidden)document.body.classList.remove('herov')},60))})();
 ;
 (()=>{
-const $=i=>document.getElementById(i);const y=$('yr');if(y)y.textContent=new Date().getFullYear();
+const $=i=>document.getElementById(i);const y=$('yr');if(y)y.textContent=Math.max(2027,new Date().getFullYear());
 const sc=()=>document.body.classList.toggle('scrolled',scrollY>60);addEventListener('scroll',sc,{passive:true});sc();
 const sk=document.querySelector('.skip');if(sk)sk.addEventListener('click',e=>{e.preventDefault();const m=$('main-content');m&&m.focus()});
 /* phone menu */
