@@ -94,6 +94,7 @@ if(bar&&'IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(
 /* the scale: pull it to AI, it springs back to Handmade.
    Lines come in random order, and none repeats until its list has run out. Keep each under 30 characters. */
 const LINES={
+ tiny:['A tiny tug. Brave.','Testing the waters?','Go on, a bit more.','Still very handmade.','The clay felt that.','Barely moved. Wise.','Baby steps.','Not far from the mud.'],
  hmm:['Hmm, sure?','Where are you off to?','The clay is watching.','Your thumbs just sighed.','Even the wheel stopped.','Slippery slope, this.','Got a prompt for mud?','Your mug is worried.'],
  far:['Come back!','Too clean in here.','Nothing to squish here.','No mud found.','Error 404: hands missing.','It smells of laptop.','Ask it to hold a mug.','Loading feelings...'],
  win:['Hands win.','Clay 1, cloud 0.','Ten fingers, zero prompts.','Back where it\'s muddy.','You can\'t download this.','Mud over megabytes.','Your hands missed you.','Some things need squishing.','No undo button. Good.','Wifi can\'t do this.','Wobbly is wonderful.','Best tool: your thumbs.','Ctrl Z can\'t fix a mug.','Thumbs up. Literally.','Made you smile, no?','Handmade, every time.']};
@@ -111,10 +112,10 @@ document.querySelectorAll('.scale .bar.play').forEach(bar=>{const k=bar.querySel
    if(Math.abs(p)>.002||Math.abs(v)>.01)raf=requestAnimationFrame(step);else{set(0);v=0}};raf=requestAnimationFrame(step)};
  const pull=raw=>raw<=0?0:Math.min(1,raw-raw*raw*.32);
  k.addEventListener('pointerdown',e=>{drag=true;zone='';clearTimeout(t0);say('');k.classList.add('drag');k.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);v=0;e.preventDefault()});
- bar.addEventListener('pointerdown',e=>{if(e.target===k)return;const r=bar.getBoundingClientRect();set(pull((e.clientX-r.left)/r.width));if(p>.3)win();back()});
+ bar.addEventListener('pointerdown',e=>{if(e.target===k)return;const r=bar.getBoundingClientRect();set(pull((e.clientX-r.left)/r.width));if(p>.02)win();back()});
  k.addEventListener('pointermove',e=>{if(!drag)return;const r=bar.getBoundingClientRect();const x=pull(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)));set(x);
-  enter(x>.56?'far':x>.25?'hmm':'')});
- const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.25)win();else say('');back()};
+  enter(x>.56?'far':x>.25?'hmm':x>.02?'tiny':'')});
+ const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.02)win();else say('');back()};
  k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);k.addEventListener('lostpointercapture',up);window.addEventListener('blur',up);
  k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(.68,p+.17));enter(p>.5?'far':'hmm');clearTimeout(t0);t0=setTimeout(()=>{win();back()},900);e.preventDefault()}});
 });
