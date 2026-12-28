@@ -91,25 +91,38 @@ document.addEventListener('click',ev=>{if(ev.target.closest('[data-type],a[href=
 if(bar&&'IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(x=>{bar.classList.toggle('hide',x.isIntersecting);const fb=document.getElementById('wafab');if(fb)fb.classList.toggle('hide',x.isIntersecting)}),{threshold:.15}).observe(e)})();
 ;
 (()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* the scale: pull it to AI, it springs back to Handmade */
+/* the scale: pull it to AI, it springs back to Handmade.
+   Lines come in random order, and none repeats until its list has run out. Keep each under 30 characters. */
+const LINES={
+ hmm:['Hmm, sure?','Where are you off to?','The clay is watching.','Your thumbs just sighed.','Even the wheel stopped.','Slippery slope, this.','Got a prompt for mud?','Your mug is worried.'],
+ far:['Come back!','Too clean in here.','Nothing to squish here.','No mud found.','Error 404: hands missing.','It smells of laptop.','Ask it to hold a mug.','Loading feelings...'],
+ win:['Hands win.','Clay 1, cloud 0.','Ten fingers, zero prompts.','Back where it\'s muddy.','You can\'t download this.','Mud over megabytes.','Your hands missed you.','Some things need squishing.','No undo button. Good.','Wifi can\'t do this.','Wobbly is wonderful.','Best tool: your thumbs.','Ctrl Z can\'t fix a mug.','Thumbs up. Literally.','Made you smile, no?','Handmade, every time.']};
+const bags={},lastLine={};
+const line=n=>{if(!bags[n]||!bags[n].length){const b=LINES[n].slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+  if(b[b.length-1]===lastLine[n])b.unshift(b.pop());bags[n]=b}return lastLine[n]=bags[n].pop()};
 document.querySelectorAll('.scale .bar.play').forEach(bar=>{const k=bar.querySelector('.knob'),q=bar.parentNode.querySelector('.quip');
- let p=0,v=0,drag=false,raf=0,t0=0;
+ let p=0,v=0,drag=false,raf=0,t0=0,zone='';
  const set=x=>{p=x;bar.style.setProperty('--p',Math.max(-.04,Math.min(1,x)));k.setAttribute('aria-valuenow',Math.round(Math.max(0,x)*100));k.setAttribute('aria-valuetext',x>.5?'Closer to AI':'Handmade')};
  const say=t=>{if(!q)return;q.textContent=t;q.style.opacity=t?1:0};
+ const enter=z=>{if(z===zone)return;zone=z;say(z?line(z):'')};
+ const win=()=>{zone='';say(line('win'));clearTimeout(t0);t0=setTimeout(()=>say(''),2600)};
  const back=()=>{cancelAnimationFrame(raf);if(R){set(0);return}let last=performance.now();
   const step=n=>{const dt=Math.min(.032,(n-last)/1000);last=n;v+=(-180*p-14*v)*dt;set(p+v*dt);
    if(Math.abs(p)>.002||Math.abs(v)>.01)raf=requestAnimationFrame(step);else{set(0);v=0}};raf=requestAnimationFrame(step)};
  const pull=raw=>raw<=0?0:Math.min(1,raw-raw*raw*.32);
- k.addEventListener('pointerdown',e=>{drag=true;k.classList.add('drag');k.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);v=0;e.preventDefault()});
- bar.addEventListener('pointerdown',e=>{if(e.target===k)return;const r=bar.getBoundingClientRect();set(pull((e.clientX-r.left)/r.width));back()});
+ k.addEventListener('pointerdown',e=>{drag=true;zone='';clearTimeout(t0);say('');k.classList.add('drag');k.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);v=0;e.preventDefault()});
+ bar.addEventListener('pointerdown',e=>{if(e.target===k)return;const r=bar.getBoundingClientRect();set(pull((e.clientX-r.left)/r.width));if(p>.3)win();back()});
  k.addEventListener('pointermove',e=>{if(!drag)return;const r=bar.getBoundingClientRect();const x=pull(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)));set(x);
-  say(x>.62?'Come back!':x>.3?'Hmm, sure?':'')});
- const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.3){say('Hands win.');clearTimeout(t0);t0=setTimeout(()=>say(''),1800)}else say('');back()};
+  enter(x>.56?'far':x>.25?'hmm':'')});
+ const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.25)win();else say('');back()};
  k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);k.addEventListener('lostpointercapture',up);window.addEventListener('blur',up);
- k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(.68,p+.17));say(p>.5?'Come back!':'Hmm, sure?');clearTimeout(t0);t0=setTimeout(()=>{say('Hands win.');back();t0=setTimeout(()=>say(''),1800)},450);e.preventDefault()}});
+ k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(.68,p+.17));enter(p>.5?'far':'hmm');clearTimeout(t0);t0=setTimeout(()=>{win();back()},900);e.preventDefault()}});
 });
 /* the values: throw them around, they come back home */
 document.querySelectorAll('.cloud').forEach(cloud=>{const box=cloud.closest('section')||cloud.parentNode;
+ /* they dangle while on screen: each with its own swing */
+ cloud.querySelectorAll('span').forEach((el,i)=>{el.style.setProperty('--sw',(i%2?-1:1)*(3+Math.random()*2.2)+'deg');el.style.setProperty('--sd',(2.6+Math.random()*1.5).toFixed(2)+'s');el.style.setProperty('--sl',(i*.07).toFixed(2)+'s')});
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>cloud.classList.toggle('dangle',es[0].isIntersecting),{threshold:.25}).observe(cloud);
  cloud.querySelectorAll('span').forEach(el=>{let x=0,y=0,vx=0,vy=0,raf=0,drag=false,sx=0,sy=0,lx=0,ly=0,lt=0,lim=null,settle=0;
   const put=()=>{el.style.transform=x||y?`translate(${x}px,${y}px) rotate(${Math.max(-14,Math.min(14,vx*.012))}deg)`:''};
   const bounds=()=>{const b=box.getBoundingClientRect(),r=el.getBoundingClientRect(),hx=r.left-x,hy=r.top-y,m=6;

@@ -943,3 +943,15 @@ section.inner{padding-top:92px!important}
 #story .lead .ln+.ln{margin-top:14px}
 @media(min-width:701px){#story .lead{margin:36px 0 36px!important}}
 @media(max-width:700px){#story .lead .ln+.ln{margin-top:10px}}
+/* the words from clay dangle: one big swing as they come into view, then a gentle sway */
+@keyframes swingin{0%{rotate:0deg}18%{rotate:calc(var(--sw,4deg)*2.6)}40%{rotate:calc(var(--sw,4deg)*-1.9)}62%{rotate:calc(var(--sw,4deg)*1.4)}82%{rotate:calc(var(--sw,4deg)*-1)}100%{rotate:var(--sw,4deg)}}
+@keyframes sway{0%,100%{rotate:var(--sw,4deg)}50%{rotate:calc(var(--sw,4deg)*-1)}}
+.cloud{gap:14px 14px}
+.cloud span{transform-origin:50% -10px}
+.cloud.dangle span{animation:swingin 2.2s ease-in-out var(--sl,0s) both,sway var(--sd,3s) ease-in-out calc(var(--sl,0s) + 2.2s) infinite}
+.cloud.dangle span:hover{animation-play-state:paused}
+.cloud.dangle span.drag{animation:none}
+@media (prefers-reduced-motion:reduce){.cloud.dangle span{animation:none}}
+/* scale lines: on phones they get their own line under Handmade and AI */
+@media(max-width:700px){#corporate .scaleRow p.quip{position:static;margin:10px 0 0;font-size:15px}}
+.scale{-webkit-user-select:none;user-select:none}
