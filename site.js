@@ -122,7 +122,7 @@ document.querySelectorAll('.scale .bar.play').forEach(bar=>{const k=bar.querySel
 /* the values: throw them around, they come back home */
 document.querySelectorAll('.cloud').forEach(cloud=>{const box=cloud.closest('section')||cloud.parentNode;
  /* they dangle while on screen: each with its own swing */
- cloud.querySelectorAll('span').forEach((el,i)=>{el.style.setProperty('--sw',(i%2?-1:1)*(3+Math.random()*2.2)+'deg');el.style.setProperty('--sd',(2.6+Math.random()*1.5).toFixed(2)+'s');el.style.setProperty('--sl',(i*.07).toFixed(2)+'s')});
+ cloud.querySelectorAll('span').forEach((el,i)=>{el.style.setProperty('--sw',(i%2?-1:1)*(1+Math.random()*.8)+'deg');el.style.setProperty('--sd',(4+Math.random()*2).toFixed(2)+'s');el.style.setProperty('--sl',(i*.07).toFixed(2)+'s')});
  if('IntersectionObserver'in window)new IntersectionObserver(es=>cloud.classList.toggle('dangle',es[0].isIntersecting),{threshold:.25}).observe(cloud);
  cloud.querySelectorAll('span').forEach(el=>{let x=0,y=0,vx=0,vy=0,raf=0,drag=false,sx=0,sy=0,lx=0,ly=0,lt=0,lim=null,settle=0;
   const put=()=>{el.style.transform=x||y?`translate(${x}px,${y}px) rotate(${Math.max(-14,Math.min(14,vx*.012))}deg)`:''};
