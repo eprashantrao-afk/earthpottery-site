@@ -1021,3 +1021,10 @@ body.ctav #mbar{opacity:0!important;pointer-events:none!important;transform:tran
 a.soon.top{text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
 a.soon.top:after{content:" \2192"}
 a.soon.top:hover{background:color-mix(in srgb,var(--glaze) 70%,#fff);transform:translateY(-1px)}
+/* 30 Dec: story ring bigger and in the middle of the banner */
+.sring{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);gap:8px;font-size:14.5px}
+.sring i{width:88px;height:88px;padding:3.5px}
+.sring span{padding:5px 12px}
+.sring:hover i{transform:scale(1.06)}
+@media(max-width:700px){.sring{left:auto;right:14px;transform:translateY(-50%);font-size:13px}.sring i{width:66px;height:66px}}
+@media(max-width:700px){.banner:has(.sring)>div{padding-right:96px!important}.banner:has(.sring){min-height:128px!important;align-items:center}.sring{right:12px;gap:6px;font-size:12.5px}.sring i{width:62px;height:62px;padding:3px}.sring span{padding:4px 10px}}
