@@ -994,3 +994,25 @@ body.ctav #mbar{opacity:0!important;pointer-events:none!important;transform:tran
 .hwf{position:relative;display:inline-block;width:15px;height:20px;vertical-align:-4px;margin-left:4px}
 .hwf i{position:absolute;inset:0;-webkit-mask:url(img/logo_icon.png) center/contain no-repeat;mask:url(img/logo_icon.png) center/contain no-repeat;background:currentColor}
 .hwf i+i{-webkit-mask-image:url(img/logo_icon_dot.png);mask-image:url(img/logo_icon_dot.png);background:#E8A64C}
+
+/* 30 Dec: Sunset story ring on the banner + story viewer */
+.sring{position:absolute;top:clamp(14px,2.2vw,24px);right:clamp(14px,2.2vw,24px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:600 12px/1 var(--sans,inherit);color:#2C221E}
+.sring span{background:rgba(255,255,255,.88);padding:4px 9px;border-radius:999px}
+.sring i{display:block;width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(#F6B04A,#E5652F,#B8445A,#F6B04A);transition:transform .25s}
+.sring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #fff}
+.sring:hover i{transform:scale(1.06)}
+.sring:focus-visible i{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:700px){.sring i{width:52px;height:52px}.sring{font-size:11.5px}}
+.reel{position:fixed;inset:0;z-index:200;background:rgba(18,14,12,.92);display:none;align-items:center;justify-content:center}
+.reel.on{display:flex}
+.reel .rbox{position:relative;height:min(92vh,calc(96vw*1.25));aspect-ratio:4/5;max-width:96vw;border-radius:16px;overflow:hidden;background:#000;touch-action:none;-webkit-user-select:none;user-select:none}
+.reel .rimg{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.reel .rbars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.reel .rbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.reel .rbars b{display:block;height:100%;width:0;background:#fff}
+.reel .rx{position:absolute;top:20px;right:10px;z-index:4;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;font-size:30px;line-height:1;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.reel .rp,.reel .rn{position:absolute;top:60px;bottom:70px;z-index:2;border:0;background:none;cursor:pointer}
+.reel .rp{left:0;width:35%}.reel .rn{right:0;width:65%}
+.reel .rcta{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:4;display:none;padding:12px 20px;border-radius:999px;background:#fff;color:#2C221E;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.reel.last .rcta{display:inline-block}
+@media(max-width:700px){.reel{background:#000}.reel .rbox{height:auto;width:100vw;max-width:none;aspect-ratio:4/5;border-radius:0}}
