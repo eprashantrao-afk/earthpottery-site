@@ -982,3 +982,10 @@ body.ctav #mbar{opacity:0!important;pointer-events:none!important;transform:tran
  .gcards li{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;gap:6px}
  .gcards b{font-size:16.5px;line-height:1.25}
 }
+
+/* 30 Dec: phones, while the bottom bar waits (first screen), show a round WhatsApp icon instead */
+@media(max-width:700px){
+ body.herov .wafab,body.ctav .wafab{display:inline-flex!important;opacity:1!important;pointer-events:auto!important;transform:none!important;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%;justify-content:center;gap:0}
+ body.herov .wafab .wl,body.ctav .wafab .wl{display:none}
+ body.herov .wafab svg,body.ctav .wafab svg{width:26px;height:26px}
+}
