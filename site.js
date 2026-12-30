@@ -125,14 +125,14 @@ document.querySelectorAll('.scale .bar.play').forEach(bar=>{const k=bar.querySel
  const back=()=>{cancelAnimationFrame(raf);if(R){set(0);return}let last=performance.now();
   const step=n=>{const dt=Math.min(.032,(n-last)/1000);last=n;v+=(-180*p-14*v)*dt;set(p+v*dt);
    if(Math.abs(p)>.002||Math.abs(v)>.01)raf=requestAnimationFrame(step);else{set(0);v=0}};raf=requestAnimationFrame(step)};
- const pull=raw=>raw<=0?0:Math.min(1,raw-raw*raw*.32);
+ const pull=raw=>raw<=0?0:Math.min(1,raw-raw*(1-raw)*.3);
  k.addEventListener('pointerdown',e=>{drag=true;zone='';clearTimeout(t0);say('');k.classList.add('drag');k.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);v=0;e.preventDefault()});
  bar.addEventListener('pointerdown',e=>{if(e.target===k)return;const r=bar.getBoundingClientRect();set(pull((e.clientX-r.left)/r.width));if(p>.02)win();back()});
  k.addEventListener('pointermove',e=>{if(!drag)return;const r=bar.getBoundingClientRect();const x=pull(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)));set(x);
   enter(x>.56?'far':x>.25?'hmm':x>.02?'tiny':'')});
  const up=()=>{if(!drag)return;drag=false;k.classList.remove('drag');if(p>.02)win();else say('');back()};
  k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);k.addEventListener('lostpointercapture',up);window.addEventListener('blur',up);
- k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(.68,p+.17));enter(p>.5?'far':'hmm');clearTimeout(t0);t0=setTimeout(()=>{win();back()},900);e.preventDefault()}});
+ k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(Math.min(1,p+.2));enter(p>.5?'far':'hmm');clearTimeout(t0);t0=setTimeout(()=>{win();back()},900);e.preventDefault()}});
 });
 /* the values: throw them around, they come back home */
 document.querySelectorAll('.cloud').forEach(cloud=>{const box=cloud.closest('section')||cloud.parentNode;
