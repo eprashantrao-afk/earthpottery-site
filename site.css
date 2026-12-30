@@ -964,16 +964,13 @@ section.inner{padding-top:92px!important}
 }
 @media(max-width:700px){#corporate .ctx .chips{justify-content:flex-start}}
 
-/* next and last markets (30 Dec) */
-.mknow{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin:6px 0 34px}
-.mknow>div{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;background:#fff}
-.mknow .mkn{background:var(--surface);border-color:#A6522E}
+/* next market strip (30 Dec), shown only when a public market is booked */
+.mknow{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:4px 0 30px;padding:10px 18px;border-radius:999px;background:var(--surface);border:1.5px solid #A6522E}
+.mknow[hidden]{display:none}
+.mknow i{width:9px;height:9px;border-radius:50%;background:#A6522E;animation:mkdot 1.8s ease-in-out infinite}
+@keyframes mkdot{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.mknow i{animation:none}}
 .mknow .mkl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A6522E}
-.mknow b{font:700 20px/1.25 var(--hand);color:#2C221E}
-.mknow .mkn b{font-size:24px}
+.mknow b{font-size:16px;color:#2C221E}
 .mknow span:not(.mkl){font-size:14.5px;color:#3E3530}
-.mknow small{font-size:13px;opacity:.75}
-.mknow img{height:26px;width:auto;max-width:120px;object-fit:contain;align-self:flex-start;margin:4px 0 2px}
-.fmc .fmnext{font-weight:700;color:#A6522E;margin-top:-2px}
-@media(max-width:820px){.mknow{grid-template-columns:1fr 1fr}.mknow .mkn{grid-column:1/-1}}
-@media(max-width:700px){.annArea{display:none}}
+@media(max-width:700px){.mknow{border-radius:16px}.annArea{display:none}}

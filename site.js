@@ -46,24 +46,20 @@ const theme=(k,save)=>{const t=THEMES[k],R=document.documentElement.style;Object
  const f=$('logoFoot');f.innerHTML='';f.appendChild(part('full',120,t.v.footInk,'#E8A64C'));
  if($('palNote'))$('palNote').textContent=t.note;document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
  if(save){base=k;try{localStorage.setItem('ep_pal',k)}catch(e){}}};
-/* markets: update this list after each market. The next one shows on Markets and About,
-   and in the top bar from 10 days before it until it ends. */
-const MARKETS=[
- {name:'Prestige Shantiniketan',area:'Whitefield',start:'2026-12-31',end:'2026-12-31',kind:'Apartment market'},
- {name:'Learning to Fly',area:'JP Nagar',start:'2026-12-19',end:'2026-12-19',kind:'Makers\u2019 market',img:'img/c_totalenv.svg'},
- {name:'A Hundred Hands',area:'Jayamahal Palace',start:'2026-10-28',end:'2026-11-01',kind:'Makers\u2019 market',img:'img/c_hh.png'}];
+/* markets: public markets only (no apartment markets). Add one as soon as it's booked:
+   {name:'A Hundred Hands',area:'Jayamahal Palace',start:'2027-02-10',end:'2027-02-14'}
+   The Markets page strip shows the next one; the top bar shows it from 10 days before until it ends.
+   With nothing booked, both stay hidden and the top bar keeps the teams line. */
+const MARKETS=[];
 (()=>{const D=s=>new Date(s+'T00:00:00'),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const day=d=>d.getDate()+' '+M[d.getMonth()];
- const when=m=>{const a=D(m.start),b=D(m.end);return (+a===+b?day(a):a.getMonth()===b.getMonth()?a.getDate()+' to '+day(b):day(a)+' to '+day(b))+' '+b.getFullYear()};
- const up=MARKETS.filter(m=>D(m.end)>=today).sort((x,y)=>D(x.start)-D(y.start)),past=MARKETS.filter(m=>D(m.end)<today).sort((x,y)=>D(y.start)-D(x.start));
- const nx=up[0];
- if(nx&&(D(nx.start)-today)/864e5<=10){const t=document.getElementById('annText');if(t)t.innerHTML='Next market: '+nx.name+'<span class="annArea">, '+nx.area+'</span> \u00b7 '+day(D(nx.start))+' - <a href="markets#mkNow">Come say hi</a>'}
- const box=document.getElementById('mkNow');
- if(box){let h='<div class="mkn"><span class="mkl">Next market</span>'+(nx?'<b>'+nx.name+'</b><span>'+nx.area+' \u00b7 '+when(nx)+'</span><small>'+nx.kind+'</small>':'<b>New dates soon</b><span>Follow <a href="https://www.instagram.com/earthpotterystudio" target="_blank" rel="noopener">@earthpotterystudio</a> for the next one.</span>')+'</div>';
-  past.slice(0,2).forEach((m,i)=>{h+='<div class="mkp"><span class="mkl">'+(i?'Before that':'Last market')+'</span>'+(m.img?'<img src="'+m.img+'" alt="" loading="lazy">':'')+'<b>'+m.name+'</b><span>'+m.area+' \u00b7 '+when(m)+'</span></div>'});
-  box.innerHTML=h}
- const fm=document.getElementById('fmNext');if(fm&&nx)fm.textContent='Next: '+nx.name+', '+nx.area+', '+when(nx)+'.';
+ const when=m=>{const a=D(m.start),b=D(m.end);return +a===+b?day(a):a.getMonth()===b.getMonth()?a.getDate()+' to '+day(b):day(a)+' to '+day(b)};
+ const nx=MARKETS.filter(m=>D(m.end)>=today).sort((x,y)=>D(x.start)-D(y.start))[0];
+ if(!nx)return;
+ if((D(nx.start)-today)/864e5<=10){const t=document.getElementById('annText');if(t)t.innerHTML='Next market: '+nx.name+'<span class="annArea">, '+nx.area+'</span> \u00b7 '+when(nx)+' - <a href="markets#mkNow">Come say hi</a>'}
+ const s=document.getElementById('mkNow');
+ if(s){s.innerHTML='<i></i><span class="mkl">Next market</span><b>'+nx.name+'</b><span>'+nx.area+' \u00b7 '+when(nx)+'</span>';s.hidden=false}
 })();
 const ANN=$('annText').innerHTML;
 let inColl=false;
