@@ -1016,3 +1016,8 @@ body.ctav #mbar{opacity:0!important;pointer-events:none!important;transform:tran
 .reel .rcta{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:4;display:none;padding:12px 20px;border-radius:999px;background:#fff;color:#2C221E;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .reel.last .rcta{display:inline-block}
 @media(max-width:700px){.reel{background:#000}.reel .rbox{height:auto;width:100vw;max-width:none;aspect-ratio:4/5;border-radius:0}}
+
+/* 30 Dec: the "message me" pill on Collections opens WhatsApp */
+a.soon.top{text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+a.soon.top:after{content:" \2192"}
+a.soon.top:hover{background:color-mix(in srgb,var(--glaze) 70%,#fff);transform:translateY(-1px)}
