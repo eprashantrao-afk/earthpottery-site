@@ -974,3 +974,11 @@ section.inner{padding-top:92px!important}
 .mknow b{font-size:16px;color:#2C221E}
 .mknow span:not(.mkl){font-size:14.5px;color:#3E3530}
 @media(max-width:700px){.mknow{border-radius:16px}.annArea{display:none}}
+
+/* 30 Dec: bottom bar waits until first-screen buttons scroll away; even studio cards on phones */
+body.ctav #mbar{opacity:0!important;pointer-events:none!important;transform:translateY(24px)!important;transition:opacity .3s,transform .3s}
+#mbar{transition:opacity .3s,transform .3s}
+@media(max-width:700px){
+ .gcards li{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;gap:6px}
+ .gcards b{font-size:16.5px;line-height:1.25}
+}

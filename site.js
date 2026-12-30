@@ -267,3 +267,8 @@ window.epFx=w=>{if(R.matches||!G[w])return;const o=document.getElementById('fx')
 })();
 ;
 (function(){var l=document.getElementById('logoTop');if(!l)return;l.addEventListener('click',function(e){var n=document.getElementById('mainnav');if(n&&n.classList.contains('open')){n.classList.remove('open');var b=document.getElementById('menuBtn');if(b)b.setAttribute('aria-expanded','false');document.body.classList.remove('navopen')}if(document.body.dataset.page==='home'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}})})();
+
+/* hide the bottom WhatsApp/Enquire bar while a page's first-screen buttons are on screen (30 Dec) */
+(()=>{const els=[...document.querySelectorAll('#corporate .cbtns,.sbtns')];if(!els.length||!('IntersectionObserver' in window))return;const on=new Set();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.body.classList.toggle('ctav',on.size>0)},{threshold:0});
+ els.forEach(el=>io.observe(el))})();
